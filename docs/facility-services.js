@@ -113,9 +113,14 @@ const nankaiTimetables=[
   weekend:["7:27","7:59","8:27","8:42","9:37","10:07","10:37","11:07","11:37","12:07","12:37","13:07","13:32","14:07","14:37","15:07","15:37","16:07","16:42","17:09","17:48","18:14","18:37","19:03"]}
 ];
 
+// Official period-only calendar: https://www.nankaibus.jp/info/74730/ (2026-11-26).
+const nankaiSpecialServicePeriods=[
+ {from:'2026-12-30',through:'2027-01-03',day:'weekend'}
+];
 function nankaiDepartureRows(date=new Date()){
- const t=japanClock(date),holidays=japanHolidayDates[t.year];
- const day=t.weekday===0||t.weekday===6||holidays?.includes(t.key)?'weekend':holidays?'weekday':null;
+ const t=japanClock(date),holidays=japanHolidayDates[t.year],serviceDate=t.year+'-'+t.key;
+ const special=nankaiSpecialServicePeriods.find(period=>serviceDate>=period.from&&serviceDate<=period.through);
+ const day=special?.day||(t.weekday===0||t.weekday===6||holidays?.includes(t.key)?'weekend':holidays?'weekday':null);
  return nankaiTimetables.map(({label,[day]:times})=>{
   if(!times)return {label,time:'公式時刻表で確認',final:'',departures:[],message:'公式時刻表で確認'};
   const next=times.find(time=>departureMinute(time)>=t.minute);

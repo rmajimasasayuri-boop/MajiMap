@@ -553,3 +553,8 @@ Maji Mapの変更はAPP_RELEASE_RULES.mdのチェックリストに従う。営�
 
 ## 2026年11月24日：未使用の表示設定を整理
 削除済み地図ラベルと、生成されていない経由地欄・追加ボタンの専用CSSを削除。病棟拡大・操作説明・旧図面の記録画面は確認・編集で参照されるため保持。375px・1366pxの各10状態を削除前後で比較し表示一致、実行時エラーなし。公開前チェック全項目合格。実機の再確認は未実施。
+
+## 2026年11月30日：月曜監視・南海バスの年末年始ダイヤ
+対象：近大おおさかメディカルキャンパス前発213（三原台回り）、270（急行・金剛駅前ゆき）。[南海バス11月26日告知](https://www.nankaibus.jp/info/74730/)に基づき2026年12月30日〜2027年1月3日のみ日本時間で土休日ダイヤを適用し、1月4日から通常判定へ戻す。別年へ繰り返さない。[停留所](https://transfer-cloud.navitime.biz/nankaibus/courses?busstop=00320794)から最新PDFを確認し全便時刻は変更なし。
+[さやりん案内](https://www.city.osakasayama.osaka.jp/kurashi_anshin/doro_kotsu/2/1/index.html)と最新PDFの急行B病院発9:50〜17:50毎時50分は変更なし。[市12月広報](https://www.city.osakasayama.osaka.jp/material/files/group/32/R081201P4-10.pdf)は年末年始も通常運行。福祉センター前の仮移転（申請中）は別停留所のため適用対象外。
+[病院施設案内](https://www.med.kindai.ac.jp/floormap_facility.html)、[病院最新お知らせ](https://www.med.kindai.ac.jp/notice/)、[10月開門変更](https://www.med.kindai.ac.jp/notice/2026_0917_6883.html)、[1月開門告知](https://www.med.kindai.ac.jp/notice/2026_0114_6619.html)の再照合では今回の変更なし。グリーンリーブスの年末年始の具体的な営業期間は未公表のため「要確認」を継続。日本時間の期間・前後日・深夜0時、先発／次発／次々発、緑の始発・赤の最終、運行終了表示、375px幅カードを確認。公開前チェック全項目合格。SitesとGitHub Pagesへ反映。出入口・経路設定の変更なし。
