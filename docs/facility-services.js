@@ -138,7 +138,7 @@ function updateFacilityHours(d){
  if(d?.ref===nankaiStopRef){host.hidden=false;renderNankaiDepartures(host);return;}
  const model=facilityHoursModel(d);
  const same=host.dataset.reference===d?.ref,expanded=same&&Boolean(host.querySelector('details')?.open);
- host.hidden=!model;if(host.hidden){host.replaceChildren();host.title='';return;}host.dataset.reference=d.ref;host.replaceChildren();host.title=model.note;
+ host.hidden=!model;if(host.hidden){host.replaceChildren();host.title='';host.dataset.reference=d?.ref||'';delete host.dataset.departures;return;}host.dataset.reference=d.ref;host.replaceChildren();host.title=model.note;
  if(model){
   const badge=document.createElement('strong');badge.className='business-state';badge.dataset.state=model.state;badge.textContent=model.label;
   const today=document.createElement('span');today.className='facility-hours-today';today.textContent='本日 '+model.today;if(model.closedToday)today.dataset.state='closed';
