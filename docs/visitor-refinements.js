@@ -24,7 +24,7 @@ function syncVisitorRefinements(){
 // Rectangular bounds measured from the displayed SVG artwork, with a small
 // border for the outermost outlines and symbols. Coordinates remain unchanged.
 const visitorArtworkBounds = {
- 1:[9,173,1740,856], 2:[20,173,1957,1359], 3:[0,17,1758,1516],
+ 1:[9,173,1740,856], 2:[20,173,1957,1359], 3:[0,17,1915,1516],
  4:[12,169,1720,855], 5:[0,168,1731,857], 6:[13,169,1719,857],
  7:[884,170,849,855], 8:[884,170,849,855], 9:[884,170,849,855], 10:[884,170,849,855]
 };

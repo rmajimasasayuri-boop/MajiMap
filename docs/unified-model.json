@@ -57,7 +57,7 @@
     "3": {
       "image": "assets/visitor-floor-3-outdoor-approved.svg",
       "size": [
-        1758,
+        1994,
         1600
       ],
       "officialBase": true,
@@ -946,6 +946,17 @@
           "fromY": 1114.6,
           "toY": 1194.6
         }
+      },
+      "serviceBuildingEV26": {
+        "point": [
+          1768,
+          794
+        ],
+        "floors": [
+          2,
+          3
+        ],
+        "publicPassageConfirmedOn": "2026-12-09"
       }
     },
     "4": {
