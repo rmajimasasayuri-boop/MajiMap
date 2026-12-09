@@ -1,6 +1,6 @@
-// Service-building plan, byouin-heimenzu.pdf p11; general passage confirmed
-// by the user on 2026-12-09. Only 2F/3F public approaches are registered.
-// 1F staff/service areas and the northern 3F staff corridor are not connected.
+// EV-gou-youto.pdf, 3F plan: the service-building EV hall has an exterior
+// approach. User confirmed general access and the outdoor leg on 2026-12-09.
+// Only 2F/3F stops are registered; no 1F service or northern staff route.
 {
  const data=mobilityData;
  const nodes={...confirmedNavigation.nodes,...additionalNavigation.nodes,...data.nodes};
@@ -9,17 +9,23 @@
  const lift2=add('outpatient:2::serviceBuildingEV26',2,[1768,947],'サービス棟EV（26号機）');
  const approach2=add('outpatient:2::serviceEV26Hall',2,[1768,887.8],'サービス棟2階 EVホール');
  walk('outpatient:2::memoGreen5',approach2);walk(approach2,lift2);
- const join=add('outpatient:3::serviceEV26BridgeJoin',3,[1738.6,794],'サービス棟への渡り廊下6');
- // Split the existing indoor corridor exactly at the bridge opening. Do not
- // connect through the outdoor entrance, lost-property room or staff corridor.
- const edges=[];let joined=false;
- for(const [a,b,cost] of data.edges){const x=nodes[a],y=nodes[b];if(x?.floor===3&&y?.floor===3&&Math.abs(x.point[0]-1738.6)<.01&&Math.abs(y.point[0]-1738.6)<.01&&Math.min(x.point[1],y.point[1])<794&&Math.max(x.point[1],y.point[1])>794){edges.push([a,join,Math.abs(x.point[1]-794)],[join,b,Math.abs(y.point[1]-794)]);joined=true;}else edges.push([a,b,cost]);}
- if(!joined)throw new Error('Service EV26 bridge must join the recorded indoor corridor');data.edges=edges;
- const front=add('outpatient:3::serviceEV26Vestibule',3,[1752,794],'サービス棟3階 前室');
- const corner=add('outpatient:3::serviceEV26HallWest',3,[1752,834.3],'サービス棟3階 EVホール');
+ // Join the recorded OUTSIDE of the after-hours doorway. There is no indoor
+ // edge from the hospital corridor, laundry or lost-property room to this hall.
+ const outside=add('outpatient:3::serviceEV26Outside',3,[1768,883.3],'サービス棟EV前の屋外通路');
+ const entrance=add('outpatient:3::serviceEV26Entrance',3,[1768,858],'サービス棟3階 EVホール出入口');
  const hall=add('outpatient:3::serviceEV26Hall',3,[1768,834.3],'サービス棟3階 EVホール');
  const lift3=add('outpatient:3::serviceBuildingEV26',3,[1768,794],'サービス棟EV（26号機）');
- for(const [a,b]of [[join,front],[front,corner],[corner,hall],[hall,lift3]])walk(a,b);
+ for(const [a,b]of [['outpatient:3::mobCross3-1738.6-883.3',outside],[outside,entrance],[entrance,hall],[hall,lift3]])walk(a,b);
  data.vertical.push([lift2,lift3,500,'elevator']);
- data.serviceBuildingEV26={floors:[2,3],publicPassageConfirmedOn:'2026-12-09',source:'byouin-heimenzu.pdf p11',boarding:{2:lift2,3:lift3}};
+ data.serviceBuildingEV26={floors:[2,3],publicPassageConfirmedOn:'2026-12-09',outdoorApproachConfirmedOn:'2026-12-09',source:'EV-gou-youto.pdf 3F / byouin-heimenzu.pdf p11',boarding:{2:lift2,3:lift3}};
+}
+// The outdoor transition matters when choosing the route; keep it visible in
+// planning, using the existing planning-only notice behavior during navigation.
+if(typeof routeEntranceNotice==='function'){
+ const originalEntranceNotice=routeEntranceNotice;
+ routeEntranceNotice=function(from,to,graph,path,date=new Date()){
+  const notice=originalEntranceNotice(from,to,graph,path,date);
+  if(notice?.blocked||!path.includes('outpatient:3::serviceEV26Outside'))return notice;
+  return {...notice,blocked:false,planningOnly:true,text:'サービス棟EVを利用するため、3階でいったん屋外通路を通ります。'+(notice?.text||'')};
+ };
 }
