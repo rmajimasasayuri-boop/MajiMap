@@ -248,6 +248,3 @@ body.visitor-experience #facilityDetails #detailWebsite:disabled{
 #facilityHours .bus-final-label{color:#b42318}
 body.visitor-experience #favoritePlaceButton[hidden]{display:none!important}
 
-#facilityHours .service-passage-row{margin-top:8px}
-#facilityHours .service-passage-name,#facilityHours .service-passage-regular{display:block}
-#facilityHours .service-passage-regular{color:#466574}

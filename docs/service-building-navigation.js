@@ -63,9 +63,6 @@ function serviceBuildingEdgeAllowed(u,v,date=new Date(),nodes={}){
  return !doorCross(2,1775.4,850)||!serviceBuildingPassageState('door2',date).closed;
 }
 function serviceBuildingPassageSignature(date=new Date()){return ['hall3','door2'].map(k=>serviceBuildingPassageState(k,date).closed).join('|');}
-function serviceBuildingHoursModels(d,date=new Date()){
- return ['services::green','outpatient:2::publicToilet-green'].includes(d?.ref)?['hall3','door2'].map(kind=>serviceBuildingPassageState(kind,date)):[];
-}
 function serviceBuildingClosedRouteNotice(from,to,graph,path,date=new Date()){
  if(!graph||path?.length||!serviceBuildingPassageState('hall3',date).closed||!serviceBuildingPassageState('door2',date).closed)return null;
  const south=ref=>{if(ref==='services::green')return true;const n=graph.nodes[ref],f=n?.floor||Number(n?.map?.split(':')[1]),p=n?.point;return f===2&&p&&p[0]>1742&&p[0]<1880&&p[1]>850&&p[1]<1015;};

@@ -136,9 +136,9 @@ function updateFacilityHours(d){
  const host=document.getElementById('facilityHours');if(!host)return;
  if(d?.ref===sayarinStopRef){host.hidden=false;renderSayarinDepartures(host);return;}
  if(d?.ref===nankaiStopRef){host.hidden=false;renderNankaiDepartures(host);return;}
- const model=facilityHoursModel(d),passages=typeof serviceBuildingHoursModels==='function'?serviceBuildingHoursModels(d):[];
- const same=host.dataset.reference===d?.ref,expanded=same&&Boolean(host.querySelector('details:not([data-service-hours])')?.open),passagesExpanded=same&&Boolean(host.querySelector('[data-service-hours]')?.open);
- host.hidden=!model&&!passages.length;if(host.hidden)return;host.dataset.reference=d.ref;host.replaceChildren();host.title=model?.note||'日本時間・確認済みの通行時間';
+ const model=facilityHoursModel(d);
+ const same=host.dataset.reference===d?.ref,expanded=same&&Boolean(host.querySelector('details')?.open);
+ host.hidden=!model;if(host.hidden){host.replaceChildren();host.title='';return;}host.dataset.reference=d.ref;host.replaceChildren();host.title=model.note;
  if(model){
   const badge=document.createElement('strong');badge.className='business-state';badge.dataset.state=model.state;badge.textContent=model.label;
   const today=document.createElement('span');today.className='facility-hours-today';today.textContent='本日 '+model.today;if(model.closedToday)today.dataset.state='closed';
@@ -146,11 +146,6 @@ function updateFacilityHours(d){
   if(model.extra){const extra=document.createElement('small');extra.textContent=model.extra;regular.append(extra);}
   host.append(badge,today,regular);host.title=model.note;
  }
- if(passages.length){
-  const details=document.createElement('details');details.className='facility-hours-regular service-passage-hours';details.dataset.serviceHours='true';details.open=passagesExpanded;
-  const summary=document.createElement('summary');summary.textContent='3号館の通行時間';details.append(summary);summary.onpointerdown=e=>e.stopPropagation();summary.onclick=e=>{e.preventDefault();e.stopPropagation();details.open=!details.open;};
-  for(const passage of passages){const row=document.createElement('section');row.className='service-passage-row';const name=document.createElement('strong');name.className='service-passage-name';name.textContent=passage.name;const badge=document.createElement('strong');badge.className='business-state';badge.dataset.state=passage.state;badge.textContent=passage.label;const today=document.createElement('span');today.className='facility-hours-today';today.textContent=' 本日 '+passage.today;const regular=document.createElement('span');regular.className='service-passage-regular';regular.textContent=passage.regular;row.append(name,badge,today,regular);details.append(row);}
-  host.append(details);
- }
+
 
 }
