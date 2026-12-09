@@ -26,9 +26,9 @@ let placeSearchView='home',preferredCandidateFloor=null;
 function setPlaceSearchView(view){const changed=placeSearchView!==view;placeSearchView=view;document.body.dataset.searchView=view;fitFloorRail();if(changed)resetCandidateScroll();}
 let candidateResetFrame=0;
 function resetCandidateScroll(){cancelAnimationFrame(candidateResetFrame);const reset=()=>{const list=ui('placeResults');list.style.paddingBottom='';list.scrollTop=0;for(const id of ['settings','searchChoices','recentPlaces'])if(ui(id))ui(id).scrollTop=0;mapUI.resultFloor=list.getClientRects().length?Number(list.querySelector('.result-floor-heading')?.dataset.floor)||null:null;syncDiscoveryFloors();};reset();candidateResetFrame=requestAnimationFrame(reset);}
-function beginPlaceSearch(){resetCandidateScroll();mapUI.selectingStartOnMap=false;mapUI.selectingEndpointOnMap=null;preferredCandidateFloor=null;ui('findPlace').value='';mapUI.filter='all';mapUI.resultFloor=null;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter==='all')));setPlaceSearchView('home');renderResults();updateSearchChoices();}
+function beginPlaceSearch(){candidateCategoryFloor=null;resetCandidateScroll();mapUI.selectingStartOnMap=false;mapUI.selectingEndpointOnMap=null;preferredCandidateFloor=null;ui('findPlace').value='';mapUI.filter='all';mapUI.resultFloor=null;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter==='all')));setPlaceSearchView('home');renderResults();updateSearchChoices();}
 
-let candidateIndexOpen=false,candidateIndexFrame=0,candidateIndexSignature='';
+let candidateIndexOpen=false,candidateIndexFrame=0,candidateIndexSignature='',candidateCategoryFloor=null;
 function jumpToCandidateFloor(floor){
  cancelAnimationFrame(candidateResetFrame);cancelAnimationFrame(candidateIndexFrame);candidateIndexOpen=true;candidateIndexSignature=ui('findPlace').value.trim()+'|'+mapUI.filter;
  const list=ui('placeResults'),heading=list.querySelector('.result-floor-heading[data-floor="'+floor+'"]'),row=heading||[...list.querySelectorAll('.place-row')].find(b=>b.dataset.floor===String(floor));
@@ -37,12 +37,12 @@ function jumpToCandidateFloor(floor){
 function scheduleCandidateIndex(){
  if(reviewEmbedded)return;cancelAnimationFrame(candidateIndexFrame);candidateIndexFrame=requestAnimationFrame(()=>{const open=!document.querySelector('main').classList.contains('settings-hidden'),query=ui('findPlace').value.trim(),signature=query+'|'+mapUI.filter;if(searchFocusLock)return;
  if(open&&(!candidateIndexOpen||signature!==candidateIndexSignature)){
-  const previous=preferredCandidateFloor??mapUI.resultFloor;
+  const previous=candidateCategoryFloor??preferredCandidateFloor??mapUI.resultFloor;
   const categoryOnly=candidateIndexOpen&&signature.split('|')[0]===candidateIndexSignature.split('|')[0];
-  if(categoryOnly&&previous&&ui('placeResults').querySelector('[data-floor="'+previous+'"]'))jumpToCandidateFloor(previous);
+  if(categoryOnly&&previous&&ui('placeResults').querySelector('[data-floor="'+previous+'"]')){preferredCandidateFloor=previous;jumpToCandidateFloor(previous);}
   else{preferredCandidateFloor=null;resetCandidateScroll();}
  }
- candidateIndexOpen=open;candidateIndexSignature=signature;});
+ candidateCategoryFloor=null;candidateIndexOpen=open;candidateIndexSignature=signature;});
 }
 function syncDiscoveryFloors(){
  if(reviewEmbedded)return;const searching=!document.querySelector('main').classList.contains('settings-hidden'),query=ui('findPlace').value,available=new Set(destinationList.filter(d=>resultCategoryMatches(d)&&matchesPlace(d,query)&&(!['toilet','equipment'].includes(d.type)||mapUI.filter==='all'||query.trim()||mapUI.filter===d.type||mapUI.filter==='equipment'&&d.type==='toilet')).map(d=>d.floor));
@@ -95,9 +95,14 @@ function initDiscoveryExperience(){
  const rail=document.createElement('nav');rail.className='map-navigation-rail';rail.setAttribute('aria-label','地図の表示と階選択');rail.append(document.querySelector('.view-switch'),document.querySelector('.floor-toolbar'));ui('mapViewport').append(rail);
  initFloorSlide();initSearchChoices();setPlaceSearchView('home');
  const hours=document.createElement('div');hours.id='facilityHours';hours.className='facility-hours';hours.hidden=true;ui('facilityDetails').querySelector('.facility-detail-body').append(hours);
- for(const b of document.querySelectorAll('[data-filter]'))b.addEventListener('click',syncDiscoveryFloors);
+ for(const b of document.querySelectorAll('[data-filter]')){
+  // Rendering a shorter category can clamp the old scroll position before the
+  // index restores it. Keep the selected candidate floor from before rendering.
+  b.addEventListener('click',()=>{if(candidateIndexOpen)candidateCategoryFloor=preferredCandidateFloor??mapUI.resultFloor;},{capture:true});
+  b.addEventListener('click',syncDiscoveryFloors);
+ }
  window.addEventListener('maji-map-update',()=>{scheduleCandidateIndex();syncDiscoveryFloors();updateFacilityHours(destinationPhotoState.place);updateSearchChoices();fitFloorRail();});
- ui('placeResults').addEventListener('scroll',()=>{if(document.querySelector('main').classList.contains('settings-hidden'))return;const list=ui('placeResults');if(!list.getClientRects().length)return;const top=list.getBoundingClientRect().top;let active=null;for(const h of list.querySelectorAll('.result-floor-heading')){if(h.getBoundingClientRect().top<=top+8)active=Number(h.dataset.floor);else break;}if(active&&active!==mapUI.resultFloor){mapUI.resultFloor=active;preferredCandidateFloor=active;syncDiscoveryFloors();}},{passive:true});
+ ui('placeResults').addEventListener('scroll',()=>{if(candidateCategoryFloor!==null||document.querySelector('main').classList.contains('settings-hidden'))return;const list=ui('placeResults');if(!list.getClientRects().length)return;const top=list.getBoundingClientRect().top;let active=null;for(const h of list.querySelectorAll('.result-floor-heading')){if(h.getBoundingClientRect().top<=top+8)active=Number(h.dataset.floor);else break;}if(active&&active!==mapUI.resultFloor){mapUI.resultFloor=active;preferredCandidateFloor=active;syncDiscoveryFloors();}},{passive:true});
  fitFloorRail();
  setInterval(()=>updateFacilityHours(destinationPhotoState.place),60000);updateFacilityHours(destinationPhotoState.place);syncDiscoveryFloors();
 }
