@@ -1,13 +1,14 @@
 // Official January schedule, with the October 1 opening-door change. Japan time.
 // https://www.med.kindai.ac.jp/notice/assets/2026/01/notice260113.pdf
 // https://www.med.kindai.ac.jp/notice/2026_0917_6883.html
+const entranceHolidayDates={2026:['01-01','01-12','02-11','02-23','03-20','04-29','05-03','05-04','05-05','05-06','07-20','08-11','09-21','09-22','09-23','10-12','11-03','11-23'],2027:['01-01','01-11','02-11','02-23','03-21','03-22','04-29','05-03','05-04','05-05','07-19','08-11','09-20','09-23','10-11','11-03','11-23']};
 const regularEntranceRefs=['hospital:3::southWestEntrance','hospital:3::southEastEntrance','hospital:3::receptionEntrance'];
 const afterHoursEntranceRef='hospital:3::afterHoursEntrance';
 function entranceAvailability(reference,date=new Date()){
  if(!regularEntranceRefs.includes(reference))return {closed:false,state:'open',label:reference===afterHoursEntranceRef?'24時間利用可能':''};
  const v=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date).map(p=>[p.type,p.value]));
  const minute=Number(v.hour)*60+Number(v.minute),day=new Date(Date.UTC(+v.year,+v.month-1,+v.day)).getUTCDay(),key=v.month+'-'+v.day;
- const holidays={2026:['01-01','01-12','02-11','02-23','03-20','04-29','05-03','05-04','05-05','05-06','07-20','08-11','09-21','09-22','09-23','10-12','11-03','11-23'],2027:['01-01','01-11','02-11','02-23','03-21','03-22','04-29','05-03','05-04','05-05','07-19','08-11','09-20','09-23','10-11','11-03','11-23']};
+ const holidays=entranceHolidayDates;
  const changed=v.year+'-'+v.month+'-'+v.day>='2026-10-01',early=reference===(changed?'hospital:3::receptionEntrance':'hospital:3::southEastEntrance'),open=early?470:480,close=day===6?780:1080,fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
  if(day===0||holidays[v.year]?.includes(key))return {closed:true,closedToday:true,state:'closed',label:'閉鎖中（日曜・祝日） · 時間外出入口へ'};
  if(!holidays[v.year])return {closed:true,state:'unknown',label:'開門日を要確認 · 時間外出入口へ'};
@@ -24,6 +25,7 @@ function deckEntranceCrossing(a,b){
  })||null;
 }
 function entranceEdgeAllowed(u,v,date=new Date(),nodes){
+ if(typeof serviceBuildingEdgeAllowed==='function'&&!serviceBuildingEdgeAllowed(u,v,date,nodes))return false;
  if(entranceAvailability(deckEntranceCrossing(nodes?.[u],nodes?.[v]),date).closed)return false;
  // Split corridor graphs can have aliases at the exact same physical doorway.
  const physicalDoor=r=>{const n=(typeof mobilityData!=='undefined'&&mobilityData.nodes[r])||(typeof confirmedNavigation!=='undefined'&&confirmedNavigation.nodes[r]);if(n?.floor!==3)return r;return regularEntranceRefs.find(id=>{const p=mobilityData.points[id];return p&&Math.hypot(p[0]-n.point[0],p[1]-n.point[1])<.1;})||r;};
@@ -47,6 +49,7 @@ function closedEntranceApproaches(graph,ref,date=new Date()){
  return [...approaches];
 }
 function routeEntranceNotice(from,to,graph,path,date=new Date()){
+ const serviceClosed=typeof serviceBuildingClosedRouteNotice==='function'&&serviceBuildingClosedRouteNotice(from,to,graph,path,date);if(serviceClosed)return serviceClosed;
  const start=entranceAvailability(from,date),goal=entranceAvailability(to,date);
  if(goal.closed)return {blocked:false,text:goal.state==='unknown'?'目的地の開門状況を確認できないため、院内側の手前まで案内します。':'目的地の出入口は閉鎖中です。'};
  if(start.closed)return {blocked:false,text:'出発地の出入口は閉鎖中です。屋外通路から案内します。'};

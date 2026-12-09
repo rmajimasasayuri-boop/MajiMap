@@ -136,10 +136,21 @@ function updateFacilityHours(d){
  const host=document.getElementById('facilityHours');if(!host)return;
  if(d?.ref===sayarinStopRef){host.hidden=false;renderSayarinDepartures(host);return;}
  if(d?.ref===nankaiStopRef){host.hidden=false;renderNankaiDepartures(host);return;}
- const model=facilityHoursModel(d);host.hidden=!model;if(!model)return;const expanded=host.dataset.reference===d.ref&&Boolean(host.querySelector('details')?.open);host.dataset.reference=d.ref;host.replaceChildren();
- const badge=document.createElement('strong');badge.className='business-state';badge.dataset.state=model.state;badge.textContent=model.label;
- const today=document.createElement('span');today.className='facility-hours-today';today.textContent='本日 '+model.today;if(model.closedToday)today.dataset.state='closed';
- const regular=document.createElement('details');regular.className='facility-hours-regular';const toggle=document.createElement('summary');toggle.textContent='通常の時間';const hours=document.createElement('span');hours.textContent=model.regular;regular.append(toggle,hours);regular.open=expanded;toggle.onpointerdown=e=>e.stopPropagation();toggle.onclick=e=>{e.preventDefault();e.stopPropagation();regular.open=!regular.open;};
- if(model.extra){const extra=document.createElement('small');extra.textContent=model.extra;regular.append(extra);}
- host.append(badge,today,regular);host.title=model.note;
+ const model=facilityHoursModel(d),passages=typeof serviceBuildingHoursModels==='function'?serviceBuildingHoursModels(d):[];
+ const same=host.dataset.reference===d?.ref,expanded=same&&Boolean(host.querySelector('details:not([data-service-hours])')?.open),passagesExpanded=same&&Boolean(host.querySelector('[data-service-hours]')?.open);
+ host.hidden=!model&&!passages.length;if(host.hidden)return;host.dataset.reference=d.ref;host.replaceChildren();host.title=model?.note||'日本時間・確認済みの通行時間';
+ if(model){
+  const badge=document.createElement('strong');badge.className='business-state';badge.dataset.state=model.state;badge.textContent=model.label;
+  const today=document.createElement('span');today.className='facility-hours-today';today.textContent='本日 '+model.today;if(model.closedToday)today.dataset.state='closed';
+  const regular=document.createElement('details');regular.className='facility-hours-regular';const toggle=document.createElement('summary');toggle.textContent='通常の時間';const hours=document.createElement('span');hours.textContent=model.regular;regular.append(toggle,hours);regular.open=expanded;toggle.onpointerdown=e=>e.stopPropagation();toggle.onclick=e=>{e.preventDefault();e.stopPropagation();regular.open=!regular.open;};
+  if(model.extra){const extra=document.createElement('small');extra.textContent=model.extra;regular.append(extra);}
+  host.append(badge,today,regular);host.title=model.note;
+ }
+ if(passages.length){
+  const details=document.createElement('details');details.className='facility-hours-regular service-passage-hours';details.dataset.serviceHours='true';details.open=passagesExpanded;
+  const summary=document.createElement('summary');summary.textContent='3号館の通行時間';details.append(summary);summary.onpointerdown=e=>e.stopPropagation();summary.onclick=e=>{e.preventDefault();e.stopPropagation();details.open=!details.open;};
+  for(const passage of passages){const row=document.createElement('section');row.className='service-passage-row';const name=document.createElement('strong');name.className='service-passage-name';name.textContent=passage.name;const badge=document.createElement('strong');badge.className='business-state';badge.dataset.state=passage.state;badge.textContent=passage.label;const today=document.createElement('span');today.className='facility-hours-today';today.textContent=' 本日 '+passage.today;const regular=document.createElement('span');regular.className='service-passage-regular';regular.textContent=passage.regular;row.append(name,badge,today,regular);details.append(row);}
+  host.append(details);
+ }
+
 }

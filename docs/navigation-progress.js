@@ -65,6 +65,7 @@ function beginNavigationProgress(step){
 }
 function moveNavigationStep(delta){
  if(!navigationState.active)return;
+ if(mapUI.path.some((id,i)=>i>0&&!entranceEdgeAllowed(mapUI.path[i-1],id,undefined,mapUI.graph?.nodes))){stopNavigation();routePlan();if(typeof syncRoutePanels==='function')syncRoutePanels();return;}
  const next=navigationState.index+delta;if(next<0)return;
  if(next>=navigationState.steps.length){finishNavigation();ui('mapMessage').textContent='案内を終了しました。';return;}
  navigationState.index=next;if(typeof navigationFollow!=='undefined')navigationFollow=true;renderNavigation();
