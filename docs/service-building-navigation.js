@@ -20,7 +20,7 @@
  const gate2=add('outpatient:2::servicePublicEntrance2',2,[1861,877],'出入口（3号館2階）');
  const exterior2=add('outpatient:2::servicePublicEntrance2Outside',2,[1866,877],'3号館2階 出入口の屋外側');
  for(const [a,b]of [['outpatient:2::memoGreen5',passage2],[passage2,inside2],[inside2,gate2],[gate2,exterior2]])walk(a,b);
- data.destinations.push({ref:gate2,name:'出入口（3号館2階）',code:'出入口',floor:2,type:'entrance',point:[1861,877],hitBounds:[1842,866,36,22],detail:{building:'3号館（サービス棟）',aliases:'3号館2階 女子トイレ グリーンリーブスモール コンビニ間 さんごうかん にかい でいりぐち しゅつにゅうぐち'}});
+ data.destinations.push({ref:gate2,name:'出入口（3号館2階）',code:'出入口',floor:2,type:'entrance',point:[1861,877],hitBounds:[1842,864,48,26],detail:{building:'3号館（サービス棟）',aliases:'3号館2階 女子トイレ グリーンリーブスモール コンビニ間 さんごうかん にかい でいりぐち しゅつにゅうぐち'}});
 
  // Join the recorded OUTSIDE of the after-hours doorway. There is no indoor
  // edge from the hospital corridor, laundry or lost-property room to this hall.
