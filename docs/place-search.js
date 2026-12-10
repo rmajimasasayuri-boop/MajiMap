@@ -43,6 +43,7 @@ const placeNameReadings={
 };
 // Add the Japanese reading for each new destination and update it when the name changes.
 const placeKanaReadings={
+ "outpatient:2::servicePublicEntrance2":["さんごうかんにかいでいりぐち","さんごうかんでいりぐち","じょしといれとこんびにのあいだのでいりぐち"],
  'outpatient:3::nankaiBusStop':['なんかいばすきんだいおおさかめでぃかるきゃんぱすまえ','なんかいばすていりゅうしょ','ばすてい','ていりゅうしょ','ていりゅうじょ','なんかいばす','いずみがおかえき','みはらだい','こんごうえきまえ'],
  "outpatient:1::1A":["ほうしゃせんちりょうしつ"],
  "outpatient:1::1E":["あいそとーぷ・ぺっと"],

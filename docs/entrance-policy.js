@@ -5,6 +5,7 @@ const entranceHolidayDates={2026:['01-01','01-12','02-11','02-23','03-20','04-29
 const regularEntranceRefs=['hospital:3::southWestEntrance','hospital:3::southEastEntrance','hospital:3::receptionEntrance'];
 const afterHoursEntranceRef='hospital:3::afterHoursEntrance';
 function entranceAvailability(reference,date=new Date()){
+ if(reference==='outpatient:2::servicePublicEntrance2'){const s=serviceBuildingPassageState('entrance2',date);return {...s,hours:s.today};}
  if(!regularEntranceRefs.includes(reference))return {closed:false,state:'open',label:reference===afterHoursEntranceRef?'24時間利用可能':''};
  const v=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date).map(p=>[p.type,p.value]));
  const minute=Number(v.hour)*60+Number(v.minute),day=new Date(Date.UTC(+v.year,+v.month-1,+v.day)).getUTCDay(),key=v.month+'-'+v.day;
@@ -34,6 +35,7 @@ function entranceEdgeAllowed(u,v,date=new Date(),nodes){
 // Find the registered public corridor next to the indoor side of a closed door.
 function closedEntranceApproaches(graph,ref,date=new Date()){
  if(!entranceAvailability(ref,date).closed)return null;
+ if(ref==='outpatient:2::servicePublicEntrance2')return graph.nodes['outpatient:2::servicePublicEntrance2Inside']?['outpatient:2::servicePublicEntrance2Inside']:[];
  const door=graph.nodes[ref]?.point;
  if(!door)return [];
  const pending=[ref],seen=new Set(pending),approaches=new Set();

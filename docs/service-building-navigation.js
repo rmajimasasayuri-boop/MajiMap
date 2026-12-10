@@ -14,6 +14,14 @@
  for(const [a,b,cost]of data.edges){const p=nodes[a],q=nodes[b];if(p?.floor===2&&q?.floor===2&&Math.abs(p.point[0]-1775.4)<.01&&Math.abs(q.point[0]-1775.4)<.01&&Math.min(p.point[1],q.point[1])<850&&Math.max(p.point[1],q.point[1])>850){cut.push([a,door2,Math.abs(p.point[1]-850)],[door2,b,Math.abs(q.point[1]-850)]);doorJoined=true;}else cut.push([a,b,cost]);}
  if(!doorJoined)throw new Error('3号館2階の扉は既存の共用通路に接続する必要があります');data.edges=cut;
 
+ // Separate west exit via the passage between the women's toilet and shop.
+ const passage2=add('outpatient:2::servicePublicPassage2',2,[1775.4,877],'女子トイレ・売店間の通路');
+ const inside2=add('outpatient:2::servicePublicEntrance2Inside',2,[1754,877],'3号館2階 出入口の院内側');
+ const gate2=add('outpatient:2::servicePublicEntrance2',2,[1742,877],'出入口（3号館2階）');
+ const exterior2=add('outpatient:2::servicePublicEntrance2Outside',2,[1737,877],'3号館2階 出入口の屋外側');
+ for(const [a,b]of [['outpatient:2::memoGreen5',passage2],[passage2,inside2],[inside2,gate2],[gate2,exterior2]])walk(a,b);
+ data.destinations.push({ref:gate2,name:'出入口（3号館2階）',code:'出入口',floor:2,type:'entrance',point:[1742,877],hitBounds:[1730,866,36,22],detail:{building:'3号館（サービス棟）',aliases:'3号館2階 女子トイレ グリーンリーブスモール コンビニ間 さんごうかん にかい でいりぐち しゅつにゅうぐち'}});
+
  // Join the recorded OUTSIDE of the after-hours doorway. There is no indoor
  // edge from the hospital corridor, laundry or lost-property room to this hall.
  const outside=add('outpatient:3::serviceEV26Outside',3,[1766,883.3],'サービス棟EV前の屋外通路');
@@ -30,6 +38,7 @@
 
 // Passage schedules confirmed by the user, 2026-12-09. Japan time.
 const serviceBuildingPassages={
+ entrance2:{name:'出入口（3号館2階）',regular:'毎日 7:00–20:00',weekday:[420,1200]},
  hall3:{name:'3号館EVホール',regular:'毎日 7:00–20:00',weekday:[420,1200]},
  door2:{name:'2階 トイレ・売店間の扉',regular:'平日 8:00–18:00／土曜 8:00–13:00（日曜・祝日閉鎖）',weekday:[480,1080],saturday:[480,780]}
 };
@@ -54,6 +63,7 @@ function calculateServiceBuildingPassageState(kind,date){
  return {name:info.name,state,closed,label:closed?'閉鎖中':state==='soon-close'?'まもなく閉鎖':'利用可能',today:fmt(open)+'–'+fmt(close),regular:info.regular};
 }
 function serviceBuildingEdgeAllowed(u,v,date=new Date(),nodes={}){
+ if([u,v].includes('outpatient:2::servicePublicEntrance2')&&serviceBuildingPassageState('entrance2',date).closed)return false;
  const a=nodes[u],b=nodes[v],floor=n=>n?.floor||Number(n?.map?.split(':')[1]);
  const doorCross=(f,x,y)=>{if(floor(a)!==f||floor(b)!==f)return false;const p=a.point,q=b.point;if(!p||!q)return false;if(Math.hypot(p[0]-x,p[1]-y)<.1||Math.hypot(q[0]-x,q[1]-y)<.1)return true;if((p[1]<y)===(q[1]<y)||Math.abs(p[1]-q[1])<.001)return false;return Math.abs(p[0]+(q[0]-p[0])*(y-p[1])/(q[1]-p[1])-x)<.1;};
  if((doorCross(3,1792,806)||[u,v].some(id=>id.includes('::serviceBuildingEV26'))&&floor(a)!==floor(b))&&serviceBuildingPassageState('hall3',date).closed){
@@ -62,13 +72,14 @@ function serviceBuildingEdgeAllowed(u,v,date=new Date(),nodes={}){
  }
  return !doorCross(2,1775.4,850)||!serviceBuildingPassageState('door2',date).closed;
 }
-function serviceBuildingPassageSignature(date=new Date()){return ['hall3','door2'].map(k=>serviceBuildingPassageState(k,date).closed).join('|');}
+function serviceBuildingPassageSignature(date=new Date()){return ['hall3','door2','entrance2'].map(k=>serviceBuildingPassageState(k,date).closed).join('|');}
 function serviceBuildingClosedRouteNotice(from,to,graph,path,date=new Date()){
  if(!graph||path?.length||!serviceBuildingPassageState('hall3',date).closed||!serviceBuildingPassageState('door2',date).closed)return null;
  const south=ref=>{if(ref==='services::green')return true;const n=graph.nodes[ref],f=n?.floor||Number(n?.map?.split(':')[1]),p=n?.point;return f===2&&p&&p[0]>1742&&p[0]<1880&&p[1]>850&&p[1]<1015;};
  return south(from)!==south(to)?{blocked:true,planningOnly:true,text:'3号館への出入口は現在閉鎖中のため、案内できません。'}:null;
 }
 function drawServiceBuildingDoorStates(svg,date=new Date()){
+ if(mapUI.floor===2&&serviceBuildingPassageState('entrance2',date).closed)svg.append(svgNode('path',{d:'M1742 871V883',fill:'none',stroke:'#c3353b','stroke-width':2,'pointer-events':'none','data-service-door':'entrance2',role:'img','aria-label':'3号館2階 出入口 閉鎖中'}));
  for(const [kind,floor,x,y]of [['hall3',3,1792,806],['door2',2,1775.4,850]]){
   if(mapUI.floor!==floor)continue;const state=serviceBuildingPassageState(kind,date);if(!state.closed)continue;
   svg.append(svgNode('path',{d:`M${x-11} ${y}H${x+11}`,fill:'none',stroke:state.state==='unknown'?'#657c87':'#c3353b','stroke-width':2,'pointer-events':'none','data-service-door':kind,role:'img','aria-label':state.name+' '+state.label}));
