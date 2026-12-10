@@ -79,7 +79,7 @@ function serviceBuildingClosedRouteNotice(from,to,graph,path,date=new Date()){
  return south(from)!==south(to)?{blocked:true,planningOnly:true,text:'3号館への出入口は現在閉鎖中のため、案内できません。'}:null;
 }
 function drawServiceBuildingDoorStates(svg,date=new Date()){
- if(mapUI.floor===2&&serviceBuildingPassageState('entrance2',date).closed)svg.append(svgNode('path',{d:'M1861 871V883',fill:'none',stroke:'#c3353b','stroke-width':2,'pointer-events':'none','data-service-door':'entrance2',role:'img','aria-label':'3号館2階 出入口 閉鎖中'}));
+ if(mapUI.floor===2&&serviceBuildingPassageState('entrance2',date).closed)svg.append(svgNode('path',{d:'M1861.5 871.5V883.5',fill:'none',stroke:'#c3353b','stroke-width':2,'pointer-events':'none','data-service-door':'entrance2',role:'img','aria-label':'3号館2階 出入口 閉鎖中'}));
  for(const [kind,floor,x,y]of [['hall3',3,1792,806],['door2',2,1775.4,850]]){
   if(mapUI.floor!==floor)continue;const state=serviceBuildingPassageState(kind,date);if(!state.closed)continue;
   svg.append(svgNode('path',{d:`M${x-11} ${y}H${x+11}`,fill:'none',stroke:state.state==='unknown'?'#657c87':'#c3353b','stroke-width':2,'pointer-events':'none','data-service-door':kind,role:'img','aria-label':state.name+' '+state.label}));
