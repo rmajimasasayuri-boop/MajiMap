@@ -143,7 +143,7 @@ function initVisitorUpdates(){
 initVisitorUpdates();
 
 if(!reviewEmbedded)requestAnimationFrame(()=>{
- if(useMobileWidthFit(ui('mapViewport'))){mapUI.zoom=1;mapUI.pan=[0,0];fitMap();}
- else focusReadableMap();
  updateRoutePlanner();
+ fitMap();
+ setVisitorFloorOverview();
 });

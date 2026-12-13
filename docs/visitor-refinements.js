@@ -54,9 +54,12 @@ function visitorOverviewScale(){
  return Math.max(.01,Math.min((area.right-area.left)/bounds.w,(area.bottom-area.top)/bounds.h));
 }
 function setVisitorFloorOverview(){
- const v=ui('mapViewport'),area=visitorMapArea(),bounds=visitorCropBounds(),[w,h]=floorInfo(mapUI.floor).size,scale=visitorOverviewScale();
+ const v=ui('mapViewport'),area=visitorMapArea(),bounds=visitorCropBounds(),reference=visitorCropBounds(7),[w,h]=floorInfo(mapUI.floor).size,scale=visitorOverviewScale();
+ // The 3F source drawing is cropped 153 units higher, as in the 3D registration.
+ const clinicalY=reference.y+reference.h/2-(mapUI.floor===3?153:0);
  mapUI.zoom=scale/mapUI.base;
- mapUI.pan=[(area.left+area.right-v.clientWidth)/2+(w/2-bounds.x-bounds.w/2)*scale,(area.top+area.bottom-v.clientHeight)/2+(h/2-bounds.y-bounds.h/2)*scale];
+ mapUI.pan=[(area.left+area.right-v.clientWidth)/2+(w/2-bounds.x-bounds.w/2)*scale,(area.top+area.bottom-v.clientHeight)/2+(h/2-clinicalY)*scale];
+ mapUI.floorOverviewY={floor:mapUI.floor,pan:mapUI.pan[1],scale};
  applyMapTransform();
 }
 function minimumVisitorZoom(viewport){
@@ -79,8 +82,11 @@ function visitorCropActive(){
 function constrainVisitorPan(){
  if(document.body.classList.contains('view-3d')||!visitorCropActive())return mapUI.pan;
  const v=ui('mapViewport');
- return boundedVisitorPan(mapUI.pan,floorInfo(mapUI.floor).size,mapUI.base*mapUI.zoom,
+ const bounded=boundedVisitorPan(mapUI.pan,floorInfo(mapUI.floor).size,mapUI.base*mapUI.zoom,
   {width:v.clientWidth,height:v.clientHeight},visitorMapArea(),visitorCropBounds());
+ const anchor=mapUI.floorOverviewY;
+ if(anchor?.floor===mapUI.floor&&Math.abs(anchor.scale-mapUI.base*mapUI.zoom)<1e-7&&Math.abs(anchor.pan-mapUI.pan[1])<1e-7)bounded[1]=mapUI.pan[1];
+ return bounded;
 }
 const visitorFavoritesKey='maji-place-favorites-v1';
 function readPlaceFavorites(){try{const list=JSON.parse(localStorage.getItem(visitorFavoritesKey)||'[]');return Array.isArray(list)?[...new Set(list.filter(ref=>typeof ref==='string'&&destinationList.some(d=>d.ref===ref&&d.usage!=='emergency-only')).map(destinationIdentity))].slice(0,10):[];}catch{return [];}}
