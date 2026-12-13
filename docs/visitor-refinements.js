@@ -49,6 +49,16 @@ function mobileFullMapWidth(viewport){
  const safe=visitorSafeArea();
  return viewport.clientWidth-safe.left-safe.right;
 }
+function visitorOverviewScale(){
+ const area=visitorMapArea(),bounds=visitorCropBounds(7);
+ return Math.max(.01,Math.min((area.right-area.left)/bounds.w,(area.bottom-area.top)/bounds.h));
+}
+function resetVisitorMapOverview(){
+ const v=ui('mapViewport'),area=visitorMapArea(),bounds=visitorCropBounds(),[w,h]=floorInfo(mapUI.floor).size,scale=visitorOverviewScale();
+ mapUI.zoom=scale/mapUI.base;
+ mapUI.pan=[(area.left+area.right-v.clientWidth)/2+(w/2-bounds.x-bounds.w/2)*scale,(area.top+area.bottom-v.clientHeight)/2+(h/2-bounds.y-bounds.h/2)*scale];
+ applyMapTransform();
+}
 function minimumVisitorZoom(viewport){
  if(!useMobileWidthFit(viewport)||!visitorCropActive())return 1;
  const {left,right}=visitorMapArea();
