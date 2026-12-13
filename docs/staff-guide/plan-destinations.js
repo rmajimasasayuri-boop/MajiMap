@@ -123,6 +123,35 @@ for (const [id,name,centers,toiletIcons,approach] of diagnosis2Layout.toilets) {
   });
 }
 
+for (const [id,name,bounds,,side,gap] of west2Layout.rooms) {
+  if (!id) continue;
+  const [x,y,r,b]=bounds;
+  const at=gap&&(gap[0]+gap[1])/2;
+  const entrance=side&&({left:[x,at],right:[r,at],top:[at,y],bottom:[at,b]})[side];
+  staffPlanDestinations.push({
+    id,floor:2,name,code:id.startsWith('conference-')?id.slice(11):/^2[A-Z]-\d+$/.test(id)?id:undefined,
+    category:id.startsWith('conference-')?'conference':'diagnosis',
+    point:staffPlanPoint(2,[(x+r)/2,(y+b)/2]),
+    hitPolygon:[[x,y],[r,y],[r,b],[x,b]],referenceOnly:true,
+    mapEntrancePoint:entrance,entranceAccess:id.startsWith('six-')?'staff':'outpatient',
+  });
+}
+for (const [code,name,center,approach,lines] of west2Layout.receptions) {
+  staffPlanDestinations.push({
+    id:code,ref:'outpatient:2::'+code,floor:2,code,name:code+' '+name,
+    receptionLines:lines,point:staffPlanPoint(2,center),approach:staffPlanPoint(2,approach),
+    mapEntrancePoint:approach,entranceAccess:'outpatient',referenceOnly:true,
+  });
+}
+for (const [id,name,points,toiletIcons,approach] of west2Layout.toilets) {
+  staffPlanDestinations.push({
+    id:'west-toilet-'+id,floor:2,name,toiletIcons,toiletIconPoints:points,toiletIconMaxSize:16,
+    point:staffPlanPoint(2,points[0]),approach:staffPlanPoint(2,approach),
+    mapEntrancePoint:approach,entranceAccess:id.startsWith('six-')||id.includes('staff')?'staff':'outpatient',
+    referenceOnly:true,
+  });
+}
+
 // Room labels use the aligned hospital drawings. Approach points are on the recorded corridor outside the door.
 const conferenceRooms = [
   [1, '1Y-1', [1052, 780]],
@@ -130,8 +159,6 @@ const conferenceRooms = [
   [1, '1Y-3', [1726, 357]],
   [1, '1X-1', [587, 820]],
   [2, '2Y-3', [1889, 843]],
-  [2, '2X-1', [425, 802]],
-  [2, '2X-2', [217, 979]],
   [3, '3X-1', [598, 769], [548, 759]],
   [4, '4Y-3', [1526, 370]],
   [4, '4Y-1', [1460, 835]],

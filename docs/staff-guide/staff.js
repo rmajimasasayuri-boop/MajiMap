@@ -38,6 +38,17 @@ function radiologyEntryPoints(records) {
       entranceLabel:label || (corridor.access==='outpatient'?'患者側入口前':'職員側入口前'),
     });
   }
+  for (const place of staffPlanDestinations.filter(p=>p.mapEntrancePoint)) {
+    let nearest;
+    for (const corridor of records.filter(r=>r.floor===2 && r.kind==='corridor' && r.access===place.entranceAccess)) {
+      const hit=nearestOnPolyline(place.mapEntrancePoint,corridor.points.map(p=>staffPixels(2,p)));
+      if (hit && hit.distance<=45 && (!nearest || hit.distance<nearest.distance)) nearest={...hit,corridor};
+    }
+    if (nearest) entries.set(place.id,{
+      approach:staffNormalized(2,nearest.point),entranceCorridorId:nearest.corridor.id,
+      entranceLabel:place.receptionLines?'受付前':place.entranceAccess==='staff'?'職員側入口前':'患者側入口前',
+    });
+  }
   return entries;
 }
 
