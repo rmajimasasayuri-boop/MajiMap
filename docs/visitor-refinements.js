@@ -58,19 +58,10 @@ function visitorOverviewShift3(){
  const top=(area.top+area.bottom)/2+(bounds.y-visitorClinicalReference3.point[1])*scale;
  return Math.min(0,area.bottom-top-bounds.h*scale);
 }
-function visitorLegacyFullTop3(){
- const v=ui('mapViewport'),area=visitorMapArea(),bounds=visitorCropBounds(3),size=floorInfo(3).size;
- const scale=Math.max(.01,v.clientWidth<=700?mobileFullMapWidth(v)/bounds.w:Math.min((area.right-area.left)/bounds.w,(area.bottom-area.top)/bounds.h));
- const pan=boundedVisitorPan([0,0],size,scale,{width:v.clientWidth,height:v.clientHeight},area,bounds);
- return (v.clientHeight-size[1]*scale)/2+pan[1]+bounds.y*scale;
-}
 function resetVisitorFullMap(){
- mapUI.floorOverviewY=null;mapUI.zoom=1;mapUI.pan=[0,0];
- if([1,2,4,5,6].includes(mapUI.floor)){
-  const v=ui('mapViewport'),bounds=visitorCropBounds(),scale=mapUI.base,[w,h]=floorInfo(mapUI.floor).size;
-  mapUI.pan[1]=visitorLegacyFullTop3()-(v.clientHeight-h*scale)/2-bounds.y*scale;
-  mapUI.floorOverviewY={floor:mapUI.floor,pan:mapUI.pan[1],scale};
- }
+ mapUI.floorOverviewY=null;
+ mapUI.zoom=minimumVisitorZoom(ui('mapViewport'));
+ mapUI.pan=[0,0];
  applyMapTransform();
 }
 // Clinical-wing reference on the 3F drawing; other floors use its registered position.
@@ -90,9 +81,10 @@ function setVisitorFloorOverview(settleVertical=false){
  applyMapTransform();
 }
 function minimumVisitorZoom(viewport){
- if(!useMobileWidthFit(viewport)||!visitorCropActive())return 1;
- const {left,right}=visitorMapArea();
- return Math.min(1,(right-left)/mobileFullMapWidth(viewport));
+ if(!visitorCropActive())return 1;
+ const area=visitorMapArea(),bounds=visitorCropBounds();
+ const scale=Math.max(.01,Math.min((area.right-area.left)/bounds.w,(area.bottom-area.top)/bounds.h));
+ return Math.min(1,scale/mapUI.base);
 }
 function boundedVisitorPan(pan,size,scale,view,area,bounds={x:0,y:0,w:size[0],h:size[1]}){
  const origin=[view.width/2-size[0]*scale/2+pan[0]+bounds.x*scale,view.height/2-size[1]*scale/2+pan[1]+bounds.y*scale];

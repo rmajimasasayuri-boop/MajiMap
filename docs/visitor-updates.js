@@ -145,5 +145,5 @@ initVisitorUpdates();
 if(!reviewEmbedded)requestAnimationFrame(()=>{
  updateRoutePlanner();
  fitMap();
- setVisitorFloorOverview();
+ setVisitorFloorOverview(true);
 });
