@@ -53,13 +53,16 @@ function visitorOverviewScale(){
  const area=visitorMapArea(),bounds=visitorCropBounds(7);
  return Math.max(.01,Math.min((area.right-area.left)/bounds.w,(area.bottom-area.top)/bounds.h));
 }
+// Clinical-wing reference on the 3F drawing; other floors use its registered position.
+const visitorClinicalReference3={point:[879,444.5],cropOffsetY:153};
 function setVisitorFloorOverview(){
- const v=ui('mapViewport'),area=visitorMapArea(),bounds=visitorCropBounds(),reference=visitorCropBounds(7),[w,h]=floorInfo(mapUI.floor).size,scale=visitorOverviewScale();
+ const v=ui('mapViewport'),area=visitorMapArea(),bounds=visitorCropBounds(),[w,h]=floorInfo(mapUI.floor).size,scale=visitorOverviewScale();
  // The 3F source drawing is cropped 153 units higher, as in the 3D registration.
- const clinicalY=reference.y+reference.h/2-(mapUI.floor===3?153:0);
+ const clinicalY=visitorClinicalReference3.point[1]+(mapUI.floor===3?0:visitorClinicalReference3.cropOffsetY);
+ const clinicalX=mapUI.floor<=6?visitorClinicalReference3.point[0]:bounds.x+bounds.w/2;
  mapUI.zoom=scale/mapUI.base;
- mapUI.pan=[(area.left+area.right-v.clientWidth)/2+(w/2-bounds.x-bounds.w/2)*scale,(area.top+area.bottom-v.clientHeight)/2+(h/2-clinicalY)*scale];
- mapUI.floorOverviewY={floor:mapUI.floor,pan:mapUI.pan[1],scale};
+ mapUI.pan=[(area.left+area.right-v.clientWidth)/2+(w/2-clinicalX)*scale,(area.top+area.bottom-v.clientHeight)/2+(h/2-clinicalY)*scale];
+ mapUI.floorOverviewY={floor:mapUI.floor,pan:mapUI.pan[1],x:mapUI.floor<=6?mapUI.pan[0]:undefined,scale};
  applyMapTransform();
 }
 function minimumVisitorZoom(viewport){
@@ -85,7 +88,10 @@ function constrainVisitorPan(){
  const bounded=boundedVisitorPan(mapUI.pan,floorInfo(mapUI.floor).size,mapUI.base*mapUI.zoom,
   {width:v.clientWidth,height:v.clientHeight},visitorMapArea(),visitorCropBounds());
  const anchor=mapUI.floorOverviewY;
- if(anchor?.floor===mapUI.floor&&Math.abs(anchor.scale-mapUI.base*mapUI.zoom)<1e-7&&Math.abs(anchor.pan-mapUI.pan[1])<1e-7)bounded[1]=mapUI.pan[1];
+ if(anchor?.floor===mapUI.floor&&Math.abs(anchor.scale-mapUI.base*mapUI.zoom)<1e-7){
+  if(Math.abs(anchor.pan-mapUI.pan[1])<1e-7)bounded[1]=mapUI.pan[1];
+  if(anchor.x!==undefined&&Math.abs(anchor.x-mapUI.pan[0])<1e-7)bounded[0]=mapUI.pan[0];
+ }
  return bounded;
 }
 const visitorFavoritesKey='maji-place-favorites-v1';
