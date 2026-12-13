@@ -53,10 +53,9 @@ function visitorOverviewScale(floor=mapUI.floor){
  const area=visitorMapArea(),bounds=visitorCropBounds(7),wardScale=Math.min((area.right-area.left)/bounds.w,(area.bottom-area.top)/bounds.h);
  return Math.max(.01,floor<=6?Math.min(wardScale,(area.bottom-area.top)/visitorCropBounds(3).h):wardScale);
 }
-function visitorOverviewShift3(){
- const area=visitorMapArea(),bounds=visitorCropBounds(3),scale=visitorOverviewScale(3);
- const top=(area.top+area.bottom)/2+(bounds.y-visitorClinicalReference3.point[1])*scale;
- return Math.min(0,area.bottom-top-bounds.h*scale);
+function visitorInitialTop3(){
+ const area=visitorMapArea(),bounds=visitorCropBounds(3);
+ return (area.top+area.bottom-bounds.h*visitorOverviewScale(3))/2;
 }
 function visitorLegacyFullTop3(){
  const v=ui('mapViewport'),area=visitorMapArea(),bounds=visitorCropBounds(3),size=floorInfo(3).size;
@@ -78,10 +77,10 @@ const visitorClinicalReference3={point:[879,444.5],cropOffsetY:153};
 function setVisitorFloorOverview(){
  const v=ui('mapViewport'),area=visitorMapArea(),bounds=visitorCropBounds(),[w,h]=floorInfo(mapUI.floor).size,scale=visitorOverviewScale();
  // The 3F source drawing is cropped 153 units higher, as in the 3D registration.
- const clinicalY=visitorClinicalReference3.point[1]+(mapUI.floor===3?0:visitorClinicalReference3.cropOffsetY);
+ const clinicalTop=visitorCropBounds(3).y+(mapUI.floor===3?0:visitorClinicalReference3.cropOffsetY);
  const clinicalX=mapUI.floor<=6?visitorClinicalReference3.point[0]:bounds.x+bounds.w/2;
  mapUI.zoom=scale/mapUI.base;
- mapUI.pan=[(area.left+area.right-v.clientWidth)/2+(w/2-clinicalX)*scale,(area.top+area.bottom-v.clientHeight)/2+(h/2-clinicalY)*scale+(mapUI.floor<=6?visitorOverviewShift3():0)];
+ mapUI.pan=[(area.left+area.right-v.clientWidth)/2+(w/2-clinicalX)*scale,visitorInitialTop3()-(v.clientHeight-h*scale)/2-clinicalTop*scale];
  mapUI.floorOverviewY={floor:mapUI.floor,pan:mapUI.pan[1],x:mapUI.floor<=6?mapUI.pan[0]:undefined,scale};
  applyMapTransform();
 }
