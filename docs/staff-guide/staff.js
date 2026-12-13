@@ -27,6 +27,17 @@ function radiologyEntryPoints(records) {
       });
     }
   }
+  for (const [room,corridorId,doorPoint,label] of diagnosis2Layout.entrances || []) {
+    const corridor = byId.get(corridorId);
+    if (!corridor || corridor.floor!==2 || corridor.kind!=='corridor' ||
+        !['outpatient','staff'].includes(corridor.access)) continue;
+    const line = corridor.points.map(point => staffPixels(2,point));
+    const approach = nearestOnPolyline(radiologyRoomPixel(...doorPoint),line);
+    if (approach && approach.distance<=45) entries.set(room,{
+      approach:staffNormalized(2,approach.point), entranceCorridorId:corridorId,
+      entranceLabel:label || (corridor.access==='outpatient'?'患者側入口前':'職員側入口前'),
+    });
+  }
   return entries;
 }
 
