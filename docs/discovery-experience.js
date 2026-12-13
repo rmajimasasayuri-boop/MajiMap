@@ -80,7 +80,7 @@ function initSearchChoices(){
  input.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.keyCode===229)return;e.preventDefault();setPlaceSearchView(input.value.trim()?'results':'home');input.blur();});
  input.addEventListener('input',()=>{searchFocusLock=false;setPlaceSearchView(input.value.trim()?'results':'home');});updateSearchChoices();
 }
-function activateIndexedFloor(floor){if(!document.querySelector('main').classList.contains('settings-hidden')){preferredCandidateFloor=floor;jumpToCandidateFloor(floor);}else{showFloor(floor,false);if(document.body.classList.contains('view-3d'))requestAnimationFrame(()=>ui('map3DHome').click());else if(typeof setVisitorFloorOverview==='function')setVisitorFloorOverview();}}
+function activateIndexedFloor(floor){if(!document.querySelector('main').classList.contains('settings-hidden')){preferredCandidateFloor=floor;jumpToCandidateFloor(floor);}else{showFloor(floor,false);if(document.body.classList.contains('view-3d'))requestAnimationFrame(()=>ui('map3DHome').click());else if(typeof setVisitorFloorOverview==='function')setVisitorFloorOverview(true);}}
 function fitFloorRail(){if(reviewEmbedded)return;document.documentElement.style.setProperty('--floor-rail-height','320px');}
 function initFloorSlide(){
  const floors=ui('allFloors');let pointer=null,last=null;

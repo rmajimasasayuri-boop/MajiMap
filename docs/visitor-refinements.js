@@ -75,13 +75,17 @@ function resetVisitorFullMap(){
 }
 // Clinical-wing reference on the 3F drawing; other floors use its registered position.
 const visitorClinicalReference3={point:[879,444.5],cropOffsetY:153};
-function setVisitorFloorOverview(){
+function setVisitorFloorOverview(settleVertical=false){
  const v=ui('mapViewport'),area=visitorMapArea(),bounds=visitorCropBounds(),[w,h]=floorInfo(mapUI.floor).size,scale=visitorOverviewScale();
  // The 3F source drawing is cropped 153 units higher, as in the 3D registration.
  const clinicalY=visitorClinicalReference3.point[1]+(mapUI.floor===3?0:visitorClinicalReference3.cropOffsetY);
  const clinicalX=mapUI.floor<=6?visitorClinicalReference3.point[0]:bounds.x+bounds.w/2;
  mapUI.zoom=scale/mapUI.base;
  mapUI.pan=[(area.left+area.right-v.clientWidth)/2+(w/2-clinicalX)*scale,(area.top+area.bottom-v.clientHeight)/2+(h/2-clinicalY)*scale+(mapUI.floor<=6?visitorOverviewShift3():0)];
+ if(settleVertical && mapUI.floor<=6){
+  const settled=boundedVisitorPan(mapUI.pan,[w,h],scale,{width:v.clientWidth,height:v.clientHeight},area,bounds);
+  mapUI.pan[1]=settled[1];
+ }
  mapUI.floorOverviewY={floor:mapUI.floor,pan:mapUI.pan[1],x:mapUI.floor<=6?mapUI.pan[0]:undefined,scale};
  applyMapTransform();
 }
