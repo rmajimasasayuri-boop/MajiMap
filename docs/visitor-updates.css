@@ -256,9 +256,8 @@ body.visitor-experience .map-search-bar input{padding-inline:0}
 body.visitor-experience:not(#original-type):not(#small-type):not(#tiny-type) .map-search-bar #openPlaceSearch.search-back{padding-bottom:6px!important}
 
 /* Match the circular view switch to the search bar and floor-column center. */
-body.visitor-experience{--search-control-height:52px}
-@media(max-width:700px){body.visitor-experience{--search-control-height:48px}}
-body.visitor-experience .map-search-bar{height:var(--search-control-height)!important;width:min(528px,calc(100% - var(--search-control-height)/2 - 53px - var(--visitor-safe-left) - var(--visitor-safe-right)))!important}
+body.visitor-experience{--search-control-height:46px}
+body.visitor-experience .map-search-bar{height:var(--search-control-height)!important;width:min(531px,calc(100% - var(--search-control-height)/2 - 53px - var(--visitor-safe-left) - var(--visitor-safe-right)))!important}
 body.visitor-experience:not(#circle-layout) .map-navigation-rail .view-switch{position:static!important;inset:auto!important;align-self:center;box-sizing:border-box;width:var(--search-control-height)!important;height:var(--search-control-height)!important;min-width:var(--search-control-height);min-height:var(--search-control-height);border-radius:50%!important;padding:0!important;overflow:hidden}
 body.visitor-experience .map-navigation-rail #toggleMapView{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;border-radius:50%!important;padding:0!important;margin:0}
 body.visitor-experience:not(.place-searching):not(.route-planning) .map-navigation-rail{top:calc(8px + var(--visitor-safe-top))!important}
