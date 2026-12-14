@@ -147,3 +147,18 @@ if(!reviewEmbedded)requestAnimationFrame(()=>{
  fitMap();
  setVisitorFloorOverview(true);
 });
+
+function initCollapsibleFloorList(){
+ if(reviewEmbedded)return;
+ const floors=ui('allFloors'),toolbar=floors.closest('.floor-toolbar'),toggle=document.createElement('button');
+ toggle.id='floorListToggle';toggle.type='button';toggle.setAttribute('aria-controls','allFloors');toolbar.insertBefore(toggle,floors);
+ const sync=()=>{const searching=document.body.classList.contains('place-searching'),floor=searching?mapUI.resultFloor:mapUI.floor;toggle.textContent=floor+'F';toggle.setAttribute('aria-label',floor+'階・階数一覧を'+(floors.hidden?'開く':'閉じる'));toggle.setAttribute('aria-expanded',String(!floors.hidden));};
+ const close=()=>{floors.hidden=true;sync();};
+ toggle.onclick=()=>{floors.hidden=!floors.hidden;sync();if(!floors.hidden){const active=floors.querySelector('[aria-pressed="true"]');if(active)floors.scrollTop=Math.max(0,active.offsetTop-floors.offsetTop-floors.clientHeight/2+active.offsetHeight/2);}};
+ floors.addEventListener('pointerup',()=>queueMicrotask(close));
+ document.addEventListener('click',e=>{if(e.target.closest('#allFloors [data-floor]'))queueMicrotask(close);else if(!toolbar.contains(e.target))close();},true);
+ toolbar.addEventListener('keydown',e=>{if(e.key==='Escape'){close();toggle.focus();}});
+ const oldSync=syncDiscoveryFloors;syncDiscoveryFloors=function(){oldSync();sync();};
+ window.addEventListener('maji-map-update',sync);close();
+}
+initCollapsibleFloorList();
