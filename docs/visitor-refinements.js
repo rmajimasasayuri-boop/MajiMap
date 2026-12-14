@@ -67,6 +67,7 @@ function resetVisitorFullMap(){
 // Clinical-wing reference on the 3F drawing; other floors use its registered position.
 const visitorClinicalReference3={point:[879,444.5],cropOffsetY:153};
 function setVisitorFloorOverview(settleVertical=false){
+ if(ui('mapViewport').clientWidth>700){resetVisitorFullMap();return;}
  const v=ui('mapViewport'),area=visitorMapArea(),bounds=visitorCropBounds(),[w,h]=floorInfo(mapUI.floor).size,scale=visitorOverviewScale();
  // The 3F source drawing is cropped 153 units higher, as in the 3D registration.
  const clinicalY=visitorClinicalReference3.point[1]+(mapUI.floor===3?0:visitorClinicalReference3.cropOffsetY);
