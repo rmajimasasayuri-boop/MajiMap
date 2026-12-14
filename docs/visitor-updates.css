@@ -272,3 +272,6 @@ body.visitor-experience .map-navigation-rail #allFloors#allFloors{box-sizing:bor
 body.visitor-experience .map-navigation-rail #allFloors#allFloors button{box-sizing:border-box;width:44px!important;height:32px!important;min-width:44px!important;max-width:44px!important;min-height:32px!important;max-height:32px!important;flex:0 0 32px!important}
 body.visitor-experience .map-navigation-rail #visitorMapHome#visitorMapHome{position:static!important;inset:auto!important;align-self:center;box-sizing:border-box;width:44px!important;height:32px!important;min-width:44px!important;min-height:32px!important;padding:0!important;display:flex!important;align-items:center;justify-content:center}
 body.visitor-experience.place-searching .map-navigation-rail #visitorMapHome#visitorMapHome{display:none!important}
+
+/* Include the sheet border when aligning action buttons to the screen edge. */
+body.visitor-experience #facilityDetails .facility-detail-actions{margin-inline:-1px!important;gap:8px!important}
