@@ -295,3 +295,9 @@ body.visitor-experience .map-search-bar{left:calc(6px + var(--visitor-safe-left)
 body.visitor-experience:not(#controls6) .map-navigation-rail{right:calc(6px + var(--visitor-safe-right))!important;top:calc(6px + var(--visitor-safe-top))!important;gap:6px}
 body.visitor-experience.place-searching:not(#controls6) .map-navigation-rail{top:calc(56px + var(--visitor-safe-top))!important}
 body.visitor-experience .map-navigation-rail #allFloors#allFloors{height:min(320px,calc(100dvh - 110px - var(--visitor-safe-top) - var(--visitor-safe-bottom)))!important;max-height:min(320px,calc(100dvh - 110px - var(--visitor-safe-top) - var(--visitor-safe-bottom)))!important}
+
+/* Candidate panel: 6px left/top, 4px before the floor column. */
+body.visitor-experience main:not(.settings-hidden) #settings#settings{padding-top:calc(56px + var(--visitor-safe-top))!important;padding-left:calc(6px + var(--visitor-safe-left))!important;padding-right:calc(64px + var(--visitor-safe-right))!important}
+body.visitor-experience.place-searching[data-search-view=home] #settings#settings,body.visitor-experience.place-searching.search-input-active[data-search-view=results] #settings#settings{padding-right:calc(6px + var(--visitor-safe-right))!important}
+body.visitor-experience #settings .filters,body.visitor-experience .candidate-equipment{gap:6px!important}
+body.visitor-experience #settings .filters button,body.visitor-experience .candidate-equipment .equipment-chip{border-radius:9px!important}
