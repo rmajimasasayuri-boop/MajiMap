@@ -301,3 +301,5 @@ body.visitor-experience main:not(.settings-hidden) #settings#settings{padding-to
 body.visitor-experience.place-searching[data-search-view=home] #settings#settings,body.visitor-experience.place-searching.search-input-active[data-search-view=results] #settings#settings{padding-right:calc(6px + var(--visitor-safe-right))!important}
 body.visitor-experience #settings .filters,body.visitor-experience .candidate-equipment{gap:6px!important}
 body.visitor-experience #settings .filters button,body.visitor-experience .candidate-equipment .equipment-chip{border-radius:9px!important}
+
+body.visitor-experience #routePlanner{top:calc(6px + var(--visitor-safe-top))!important;left:calc(6px + var(--visitor-safe-left))!important;width:calc(100% - 70px - var(--visitor-safe-left) - var(--visitor-safe-right))!important}
