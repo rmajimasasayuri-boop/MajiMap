@@ -303,3 +303,10 @@ body.visitor-experience #settings .filters,body.visitor-experience .candidate-eq
 body.visitor-experience #settings .filters button,body.visitor-experience .candidate-equipment .equipment-chip{border-radius:9px!important}
 
 body.visitor-experience #routePlanner{top:calc(6px + var(--visitor-safe-top))!important;left:calc(6px + var(--visitor-safe-left))!important;width:calc(100% - 70px - var(--visitor-safe-left) - var(--visitor-safe-right))!important}
+
+/* Mobile navigation spans the map with 6px edges. Desktop uses the website column. */
+body.visitor-experience #routeOptionsDock#routeOptionsDock{box-sizing:border-box;padding-inline:calc(6px + var(--visitor-safe-left)) calc(6px + var(--visitor-safe-right))!important}
+body.visitor-experience #routeOptionsDock #routeDockNavigate{flex:1 1 auto!important;width:100%!important;max-width:none!important;min-width:0!important}
+@media(min-width:701px){
+ body.visitor-experience #routeOptionsDock#routeOptionsDock{left:auto!important;right:calc(6px + var(--visitor-safe-right))!important;width:calc((100% - 24px - var(--visitor-safe-left) - var(--visitor-safe-right))/3)!important;padding-inline:0!important}
+}
