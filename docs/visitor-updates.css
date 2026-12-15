@@ -313,3 +313,9 @@ body.visitor-experience #routeOptionsDock #routeDockNavigate{flex:1 1 auto!impor
 
 body.visitor-experience #routePlanner #closeRoutePlanning{display:flex;align-items:center;justify-content:center;padding:0 0 6px!important}
 body.visitor-experience #routePlanner .swap-route-places{top:var(--route-swap-top,72px)!important;display:flex;align-items:center;justify-content:center;height:44px!important;padding:0!important}
+
+@media(min-width:701px){
+ body.visitor-experience .map-search-bar{width:min(var(--visitor-search-max-width,100%),calc(100% - var(--search-control-height)/2 - 45px - var(--visitor-safe-left) - var(--visitor-safe-right)))!important}
+}
+
+body.visitor-experience #routePlanner .route-planning-header .route-travel-tabs{margin:0!important}

@@ -161,3 +161,22 @@ function initRouteArrowAlignment(){
  window.addEventListener('maji-map-update',schedule);window.addEventListener('resize',schedule);schedule();
 }
 initRouteArrowAlignment();
+
+function initDesktopSearchWidth(){
+ if(reviewEmbedded)return;
+ const input=ui('findPlace'),bar=input.closest('.map-search-bar'),canvas=document.createElement('canvas'),context=canvas.getContext('2d');let frame;
+ const number=value=>parseFloat(value)||0;
+ const horizontal=style=>number(style.paddingLeft)+number(style.paddingRight)+number(style.borderLeftWidth)+number(style.borderRightWidth);
+ const update=()=>{const textStyle=getComputedStyle(input),barStyle=getComputedStyle(bar),openStyle=getComputedStyle(ui('openPlaceSearch')),clearStyle=getComputedStyle(ui('clearPlaceSearch'));
+  context.font=textStyle.font;const spacing=number(textStyle.letterSpacing);
+  const textWidth=Math.max(...destinationList.map(d=>{const name=placeListText(d);return context.measureText(name).width+Math.max(0,[...name].length-1)*spacing;}));
+  const glyph=(text,size)=>{context.font=openStyle.fontStyle+' '+openStyle.fontWeight+' '+size+'px '+openStyle.fontFamily;return context.measureText(text).width;};
+  const openWidth=Math.max(glyph('⌕',24),glyph('‹',36))+horizontal(openStyle);
+  context.font=clearStyle.font;const clearWidth=context.measureText('×').width+horizontal(clearStyle);
+  const width=Math.ceil(textWidth+horizontal(textStyle)+horizontal(barStyle)+openWidth+clearWidth+2*number(barStyle.columnGap)+4);
+  document.documentElement.style.setProperty('--visitor-search-max-width',width+'px');
+ };
+ const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(update);};
+ window.addEventListener('resize',schedule);document.fonts?.ready.then(schedule);document.fonts?.addEventListener('loadingdone',schedule);schedule();
+}
+initDesktopSearchWidth();
