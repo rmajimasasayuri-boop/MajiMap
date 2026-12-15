@@ -323,3 +323,14 @@ body.visitor-experience #routePlanner .route-planning-header .route-travel-tabs{
 @media(min-width:701px){
  body.visitor-experience #routePlanner{width:min(var(--visitor-planner-max-width,100%),calc(100% - 70px - var(--visitor-safe-left) - var(--visitor-safe-right)))!important}
 }
+
+/* Desktop candidates follow the search bar's position and measured width. */
+@media(min-width:701px){
+ body.visitor-experience main:not(.settings-hidden) #settings#settings#settings{
+  inset:calc(56px + var(--visitor-safe-top)) auto auto calc(6px + var(--visitor-safe-left))!important;
+  width:min(var(--visitor-search-max-width,100%),calc(100% - var(--search-control-height)/2 - 45px - var(--visitor-safe-left) - var(--visitor-safe-right)))!important;
+  height:calc(min(100dvh,var(--visitor-screen-height,100dvh)) - 62px - var(--visitor-safe-top) - var(--visitor-safe-bottom))!important;
+  padding:0!important;background:transparent;box-shadow:none
+ }
+ body.visitor-experience main:not(.settings-hidden) #settings .destination-card{margin:0!important;width:100%;box-sizing:border-box;background:#fff}
+}
