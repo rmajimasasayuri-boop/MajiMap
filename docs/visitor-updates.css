@@ -334,3 +334,13 @@ body.visitor-experience #routePlanner .route-planning-header .route-travel-tabs{
  }
  body.visitor-experience main:not(.settings-hidden) #settings .destination-card{margin:0!important;width:100%;box-sizing:border-box;background:#fff}
 }
+
+/* Stable navigation actions; account for the sheet's 1px border. */
+body.visitor-experience.navigation-active #navigationPanel#navigationPanel{
+ padding-top:5px!important;
+ padding-inline:calc(5px + var(--visitor-safe-left)) calc(5px + var(--visitor-safe-right))!important
+}
+body.visitor-experience.navigation-active #navigationPanel .navigation-buttons button{
+ flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
+ height:44px!important;min-height:44px!important;box-sizing:border-box
+}
