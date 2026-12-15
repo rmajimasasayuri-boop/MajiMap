@@ -328,7 +328,7 @@ body.visitor-experience #routePlanner .route-planning-header .route-travel-tabs{
 @media(min-width:701px){
  body.visitor-experience main:not(.settings-hidden) #settings#settings#settings{
   inset:calc(56px + var(--visitor-safe-top)) auto auto calc(6px + var(--visitor-safe-left))!important;
-  width:min(var(--visitor-search-max-width,100%),calc(100% - var(--search-control-height)/2 - 45px - var(--visitor-safe-left) - var(--visitor-safe-right)))!important;
+  width:calc(min(var(--visitor-search-max-width,100%),calc(100% - var(--search-control-height)/2 - 45px - var(--visitor-safe-left) - var(--visitor-safe-right))) - 58px)!important;
   height:calc(min(100dvh,var(--visitor-screen-height,100dvh)) - 62px - var(--visitor-safe-top) - var(--visitor-safe-bottom))!important;
   padding:0!important;background:transparent;box-shadow:none
  }
@@ -347,7 +347,9 @@ body.visitor-experience.navigation-active #navigationPanel .navigation-buttons b
 
 @media(min-width:701px){
  body.visitor-experience.place-searching:not(#controls6) .map-navigation-rail{
-  left:calc(10px + var(--visitor-safe-left) + min(var(--visitor-search-max-width,100%),calc(100% - var(--search-control-height)/2 - 45px - var(--visitor-safe-left) - var(--visitor-safe-right))))!important;
+  left:calc(-48px + var(--visitor-safe-left) + min(var(--visitor-search-max-width,100%),calc(100% - var(--search-control-height)/2 - 45px - var(--visitor-safe-left) - var(--visitor-safe-right))))!important;
   right:auto!important
  }
 }
+
+body.visitor-experience.navigation-active .entrance-route-notice{display:none!important}
