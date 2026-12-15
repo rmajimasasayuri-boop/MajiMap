@@ -147,3 +147,17 @@ if(!reviewEmbedded)requestAnimationFrame(()=>{
  fitMap();
  setVisitorFloorOverview(true);
 });
+
+function initRouteArrowAlignment(){
+ if(reviewEmbedded)return;
+ const planner=ui('routePlanner'),swap=ui('swapRoutePlaces');let frame;
+ const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
+  if(planner.hidden||!planner.getClientRects().length)return;
+  const start=ui('routeStartLabel').getBoundingClientRect(),goal=ui('routeGoalLabel').getBoundingClientRect(),panel=planner.getBoundingClientRect();
+  const top=(start.top+start.bottom+goal.top+goal.bottom)/4-panel.top-planner.clientTop-swap.getBoundingClientRect().height/2;
+  planner.style.setProperty('--route-swap-top',top.toFixed(2)+'px');
+ });};
+ const observer=new ResizeObserver(schedule);observer.observe(planner);observer.observe(planner.querySelector('.route-place-fields'));
+ window.addEventListener('maji-map-update',schedule);window.addEventListener('resize',schedule);schedule();
+}
+initRouteArrowAlignment();

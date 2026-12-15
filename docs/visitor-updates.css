@@ -310,3 +310,6 @@ body.visitor-experience #routeOptionsDock #routeDockNavigate{flex:1 1 auto!impor
 @media(min-width:701px){
  body.visitor-experience #routeOptionsDock#routeOptionsDock{left:auto!important;right:calc(6px + var(--visitor-safe-right))!important;width:calc((100% - 24px - var(--visitor-safe-left) - var(--visitor-safe-right))/3)!important;padding-inline:0!important}
 }
+
+body.visitor-experience #routePlanner #closeRoutePlanning{display:flex;align-items:center;justify-content:center;padding:0 0 6px!important}
+body.visitor-experience #routePlanner .swap-route-places{top:var(--route-swap-top,72px)!important;display:flex;align-items:center;justify-content:center;height:44px!important;padding:0!important}
