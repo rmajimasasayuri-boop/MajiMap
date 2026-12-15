@@ -162,7 +162,7 @@ function initRouteArrowAlignment(){
 }
 initRouteArrowAlignment();
 
-function initDesktopSearchWidth(){
+function initDesktopControlWidths(){
  if(reviewEmbedded)return;
  const input=ui('findPlace'),bar=input.closest('.map-search-bar'),canvas=document.createElement('canvas'),context=canvas.getContext('2d');let frame;
  const number=value=>parseFloat(value)||0;
@@ -175,8 +175,22 @@ function initDesktopSearchWidth(){
   context.font=clearStyle.font;const clearWidth=context.measureText('×').width+horizontal(clearStyle);
   const width=Math.ceil(textWidth+horizontal(textStyle)+horizontal(barStyle)+openWidth+clearWidth+2*number(barStyle.columnGap)+4);
   document.documentElement.style.setProperty('--visitor-search-max-width',width+'px');
+  const planner=ui('routePlanner'),plannerStyle=getComputedStyle(planner);
+  const fieldWidths=['routeStartLabel','routeGoalLabel'].map(id=>{
+   const label=ui(id),field=label.closest('.route-place-field'),style=getComputedStyle(label),fieldStyle=getComputedStyle(field),wrapper=label.parentElement;
+   context.font=style.font;const letterSpacing=number(style.letterSpacing);
+   const maxName=Math.max(...destinationList.map(d=>{const name=placeListText(d);return context.measureText(name).width+Math.max(0,[...name].length-1)*letterSpacing;}));
+   const visible=[...field.children].filter(child=>getComputedStyle(child).display!=='none');
+   const otherWidth=visible.filter(child=>child!==wrapper).reduce((sum,child)=>{const c=getComputedStyle(child);return sum+number(c.width)+number(c.marginLeft)+number(c.marginRight);},0);
+   return maxName+horizontal(fieldStyle)+horizontal(getComputedStyle(wrapper))+otherWidth+Math.max(0,visible.length-1)*number(fieldStyle.columnGap);
+  });
+  const header=planner.querySelector('.route-planning-header'),tabs=header.querySelector('.route-travel-tabs');
+  const headerWidth=number(getComputedStyle(ui('closeRoutePlanning')).width)+number(getComputedStyle(header).columnGap)+number(getComputedStyle(tabs).width);
+  const plannerWidth=Math.ceil(Math.max(...fieldWidths,headerWidth)+horizontal(plannerStyle)+4);
+  document.documentElement.style.setProperty('--visitor-planner-max-width',plannerWidth+'px');
+
  };
  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(update);};
  window.addEventListener('resize',schedule);document.fonts?.ready.then(schedule);document.fonts?.addEventListener('loadingdone',schedule);schedule();
 }
-initDesktopSearchWidth();
+initDesktopControlWidths();

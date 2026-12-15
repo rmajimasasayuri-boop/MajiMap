@@ -319,3 +319,7 @@ body.visitor-experience #routePlanner .swap-route-places{top:var(--route-swap-to
 }
 
 body.visitor-experience #routePlanner .route-planning-header .route-travel-tabs{margin:0!important}
+
+@media(min-width:701px){
+ body.visitor-experience #routePlanner{width:min(var(--visitor-planner-max-width,100%),calc(100% - 70px - var(--visitor-safe-left) - var(--visitor-safe-right)))!important}
+}
