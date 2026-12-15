@@ -344,3 +344,10 @@ body.visitor-experience.navigation-active #navigationPanel .navigation-buttons b
  flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
  height:44px!important;min-height:44px!important;box-sizing:border-box
 }
+
+@media(min-width:701px){
+ body.visitor-experience.place-searching:not(#controls6) .map-navigation-rail{
+  left:calc(10px + var(--visitor-safe-left) + min(var(--visitor-search-max-width,100%),calc(100% - var(--search-control-height)/2 - 45px - var(--visitor-safe-left) - var(--visitor-safe-right))))!important;
+  right:auto!important
+ }
+}
