@@ -359,3 +359,12 @@ body.visitor-experience.navigation-active .entrance-route-notice{display:none!im
   width:min(var(--visitor-search-max-width,100%),calc(100% - var(--search-control-height)/2 - 45px - var(--visitor-safe-left) - var(--visitor-safe-right)))!important
  }
 }
+
+/* Compact browse choices match the floor buttons' 32px height. */
+body.visitor-experience #settings .filters button{box-sizing:border-box;height:32px!important;min-height:32px!important;max-height:32px!important;padding-block:0!important;line-height:1.2!important;white-space:nowrap!important}
+@media(max-width:700px){
+ body.visitor-experience #settings .filters button{padding-inline:8px!important}
+}
+@media(max-width:360px){
+ body.visitor-experience #settings .filters button{min-width:0;padding-inline:2px!important}
+}

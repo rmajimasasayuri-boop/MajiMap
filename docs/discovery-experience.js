@@ -1,10 +1,10 @@
 const busCandidateRefs=['outpatient:3::rotaryBusStop','outpatient:3::nankaiBusStop'];
-// One browse category per destination; physical type and routing stay unchanged.
+// Primary category controls ordering; 3P also appears under outpatient care.
 const candidateCategories=['clinic','ward','counter','amenity','equipment','entrance','transport'];
-const candidateCounterRefs=['outpatient:2::2J','outpatient:3::3P','services::information','services::medicine','services::admission','services::lost'];
+const candidateCounterRefs=['outpatient:3::3P','services::information','services::medicine','services::admission','services::lost'];
 const candidateShopRefs=['services::restaurant','services::cafe','services::seven','services::green','services::cosmetics','services::glasses','services::hair'];
 function candidateCategory(d){
- if(busCandidateRefs.includes(d.ref)||['outpatient:3::patientParking','outpatient:3::rotary'].includes(d.ref)||d.category==='parking')return 'transport';
+ if(busCandidateRefs.includes(d.ref)||['outpatient:3::patientParking','outpatient:3::rotary'].includes(d.ref))return 'transport';
  if(d.type==='reception'||candidateCounterRefs.includes(d.ref))return 'counter';
  if(d.type==='ward')return 'ward';
  if(d.type==='rehab'||d.type==='clinic')return 'clinic';
@@ -21,7 +21,7 @@ function compareCandidateCategories(a,b){
 }
 function resultCategoryMatches(d){
  if(d.usage==='emergency-only')return mapUI.filter==='equipment'&&mapUI.pickMode!=='start';
- return mapUI.filter==='all'||candidateCategory(d)===mapUI.filter;
+ return mapUI.filter==='all'||candidateCategory(d)===mapUI.filter||mapUI.filter==='clinic'&&d.ref==='outpatient:3::3P';
 }
 function routeProximityFor(matches){
  const scores=new Map();if(!mapUI.startConfirmed||mapUI.pickMode==='start'||!matches.length||!(mapUI.filter==='equipment'||mapUI.filter==='entrance'||matches.every(d=>placeNearestKind(d))))return scores;
