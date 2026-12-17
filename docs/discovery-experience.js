@@ -1,11 +1,15 @@
 const busCandidateRefs=['outpatient:3::rotaryBusStop','outpatient:3::nankaiBusStop'];
-const candidateCategories=['clinic','ward','counter','amenity','equipment','bus','entrance'];
+// One browse category per destination; physical type and routing stay unchanged.
+const candidateCategories=['clinic','ward','counter','amenity','equipment','entrance','transport'];
+const candidateCounterRefs=['outpatient:2::2J','outpatient:3::3P','services::information','services::medicine','services::admission','services::lost'];
+const candidateShopRefs=['services::restaurant','services::cafe','services::seven','services::green','services::cosmetics','services::glasses','services::hair'];
 function candidateCategory(d){
- if(busCandidateRefs.includes(d.ref))return 'bus';
- if(['ward','rehab'].includes(d.type))return 'ward';
+ if(busCandidateRefs.includes(d.ref)||['outpatient:3::patientParking','outpatient:3::rotary'].includes(d.ref)||d.category==='parking')return 'transport';
+ if(d.type==='reception'||candidateCounterRefs.includes(d.ref))return 'counter';
+ if(d.type==='ward')return 'ward';
+ if(d.type==='rehab'||d.type==='clinic')return 'clinic';
  if(['equipment','toilet'].includes(d.type)||d.ref==='services::laundry')return 'equipment';
- if(d.type==='reception'||['services::information','services::medicine','services::admission','services::lost'].includes(d.ref))return 'counter';
- if(['services::restaurant','services::cafe','services::seven','services::green','services::cosmetics','services::glasses','services::hair'].includes(d.ref))return 'amenity';
+ if(candidateShopRefs.includes(d.ref))return 'amenity';
  return d.type;
 }
 function compareCandidateCategories(a,b){
@@ -13,9 +17,12 @@ function compareCandidateCategories(a,b){
  const first=candidateCategories.indexOf(category);
  const second=candidateCategories.indexOf(candidateCategory(b));
  return (first<0?candidateCategories.length:first)-(second<0?candidateCategories.length:second)
-  ||(category==='bus'&&first===second?busCandidateRefs.indexOf(a.ref)-busCandidateRefs.indexOf(b.ref):0);
+  ||(category==='transport'&&first===second?(busCandidateRefs.includes(a.ref)?busCandidateRefs.indexOf(a.ref):2)-(busCandidateRefs.includes(b.ref)?busCandidateRefs.indexOf(b.ref):2):0);
 }
-function resultCategoryMatches(d){if(d.usage==='emergency-only')return mapUI.filter==='equipment'&&mapUI.pickMode!=='start';if(mapUI.filter==='amenity')return ['services::restaurant','services::cafe','services::seven','services::green','services::cosmetics','services::glasses','services::hair'].includes(d.ref);if(mapUI.filter==='equipment'&&d.ref==='services::laundry')return true;if(mapUI.filter==='counter')return d.type==='reception'||['services::information','services::medicine','services::admission','services::lost'].includes(d.ref);if(mapUI.filter==='bus')return candidateCategory(d)==='bus';if(mapUI.filter==='food')return ['services::restaurant','services::cafe'].includes(d.ref);if(mapUI.filter==='shopping')return ['services::seven','services::green','services::cosmetics','services::glasses','services::hair'].includes(d.ref);return mapUI.filter==='all'||d.type===mapUI.filter||mapUI.filter==='equipment'&&d.type==='toilet'||mapUI.filter==='service'&&['reception','entrance'].includes(d.type)||mapUI.filter==='ward'&&d.type==='rehab';}
+function resultCategoryMatches(d){
+ if(d.usage==='emergency-only')return mapUI.filter==='equipment'&&mapUI.pickMode!=='start';
+ return mapUI.filter==='all'||candidateCategory(d)===mapUI.filter;
+}
 function routeProximityFor(matches){
  const scores=new Map();if(!mapUI.startConfirmed||mapUI.pickMode==='start'||!matches.length||!(mapUI.filter==='equipment'||mapUI.filter==='entrance'||matches.every(d=>placeNearestKind(d))))return scores;
  travelMode=ui('travelChoice').value;const graph=attachManualSelections(buildNetwork()),from=mapUI.manual?'hospital:'+mapUI.manual.floor+'::__manualStart':entryReference(mapUI.from),starts=typeof navigationStartOptions==='function'?navigationStartOptions(graph,from):(typeof additionalNavigation!=='undefined'&&additionalNavigation.arrivalOptions?.[from]||[from]),trees=new Map();
@@ -45,7 +52,7 @@ function scheduleCandidateIndex(){
  candidateCategoryFloor=null;candidateIndexOpen=open;candidateIndexSignature=signature;});
 }
 function syncDiscoveryFloors(){
- if(reviewEmbedded)return;const searching=!document.querySelector('main').classList.contains('settings-hidden'),query=ui('findPlace').value,available=new Set(destinationList.filter(d=>resultCategoryMatches(d)&&matchesPlace(d,query)&&(!['toilet','equipment'].includes(d.type)||mapUI.filter==='all'||query.trim()||mapUI.filter===d.type||mapUI.filter==='equipment'&&d.type==='toilet')).map(d=>d.floor));
+ if(reviewEmbedded)return;const searching=!document.querySelector('main').classList.contains('settings-hidden'),query=ui('findPlace').value,available=new Set(destinationList.filter(d=>resultCategoryMatches(d)&&matchesPlace(d,query)).map(d=>d.floor));
  for(const b of ui('allFloors').querySelectorAll('button')){const f=Number(b.dataset.floor);b.disabled=searching&&!available.has(f);b.setAttribute('aria-pressed',String(searching?mapUI.resultFloor===f:mapUI.floor===f));b.setAttribute('aria-label',searching?f+'階の候補へ移動':f+'階の地図を表示');}
 }
 const searchHistoryKey='maji-place-history-v1';
