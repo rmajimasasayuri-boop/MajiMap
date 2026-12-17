@@ -371,13 +371,17 @@ body.visitor-experience #settings .filters button{box-sizing:border-box;height:3
 
 body.visitor-experience #settings .filters{row-gap:4px!important;margin-top:0!important;padding-top:0!important}
 
-/* Leftward swipe reveals a history-only delete action on the right. */
-body.visitor-experience #recentPlaces .history-place-row{display:block;position:relative;overflow:hidden;touch-action:pan-y}
-.history-row-content{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:stretch;position:relative;background:#fff;transition:transform .18s ease;touch-action:pan-y;user-select:none}
-.history-place-row[data-open=true] .history-row-content{transform:translateX(-72px)}
-body.visitor-experience #recentPlaces .history-row-content>button:first-child{width:auto!important;max-width:none!important;min-width:0;text-align:left;white-space:normal;overflow-wrap:anywhere}
-body.visitor-experience #recentPlaces .history-row-content>button{border:0!important;box-shadow:none!important}
-body.visitor-experience #recentPlaces .history-delete{position:absolute;inset:0 0 0 auto;width:72px!important;min-width:72px!important;max-width:72px!important;height:100%;padding:0!important;margin:0;background:#b3262e!important;color:#fff!important;border:0!important;border-radius:0!important;text-align:center!important;display:flex;align-items:center;justify-content:center;font-weight:700!important}
-body.visitor-experience #recentPlaces .history-delete[hidden]{display:none!important}
+/* History editing keeps selection separate from facility navigation. */
+body.visitor-experience .recent-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+body.visitor-experience #editPlaceHistory{flex:none;min-height:32px;padding:0 8px;font:inherit;font-weight:500;color:#176f68;background:#fff;border:1px solid #c8d8df;border-radius:9px}
+body.visitor-experience #historyEditActions{display:flex;gap:6px;margin:0 0 6px}
+body.visitor-experience #historyEditActions[hidden],body.visitor-experience #editPlaceHistory[hidden]{display:none!important}
+body.visitor-experience #deleteSelectedHistory{min-height:44px;padding:6px 10px;font:inherit;border:1px solid #b3262e;border-radius:9px;color:#b3262e;background:#fff}
+body.visitor-experience #deleteSelectedHistory:disabled{opacity:.45;cursor:default}
+body.visitor-experience #recentPlaces[data-editing=true] .history-place-row{grid-template-columns:44px minmax(0,1fr)}
+body.visitor-experience #recentPlaces[data-editing=true] .history-star{display:none!important}
+body.visitor-experience #recentPlaces .history-place-row>button[data-ref]{width:auto!important;max-width:none!important;min-width:0;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.history-check{display:grid;place-items:center;min-height:44px;cursor:pointer}
+.history-check input{width:20px;height:20px;margin:0;accent-color:#176f68}
+body.visitor-experience #recentPlaces[data-editing=true] .history-place-row[data-checked=true],body.visitor-experience #recentPlaces[data-editing=true] .history-place-row[data-checked=true]>button{background:#e5f2f0!important}
 #historyDeleteStatus{color:#b3262e}
-@media(prefers-reduced-motion:reduce){.history-row-content{transition:none}}
