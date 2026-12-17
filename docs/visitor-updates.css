@@ -369,4 +369,4 @@ body.visitor-experience #settings .filters button{box-sizing:border-box;height:3
  body.visitor-experience #settings .filters button{min-width:0;padding-inline:2px!important}
 }
 
-body.visitor-experience #settings .filters{row-gap:4px!important}
+body.visitor-experience #settings .filters{row-gap:6px!important;margin-top:0!important;padding-top:0!important}
