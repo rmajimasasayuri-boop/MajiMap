@@ -9,7 +9,7 @@
  const edit=document.createElement('button');edit.id='editPlaceHistory';edit.type='button';edit.textContent='編集';edit.setAttribute('aria-controls','recentPlaces historyEditActions');edit.setAttribute('aria-expanded','false');
  const title=document.createElement('span');title.textContent='履歴';heading.replaceChildren(title,edit);
  const actions=document.createElement('div');actions.id='historyEditActions';actions.hidden=true;
- const remove=document.createElement('button');remove.id='deleteSelectedHistory';remove.type='button';remove.textContent='選択した履歴を削除';remove.disabled=true;actions.append(remove);heading.after(actions);
+ const remove=document.createElement('button');remove.id='deleteSelectedHistory';remove.type='button';remove.textContent='選択した履歴を削除';remove.disabled=true;actions.append(remove);heading.insertBefore(actions,edit);
  const status=document.createElement('p');status.id='historyDeleteStatus';status.setAttribute('role','status');status.hidden=true;list.after(status);
  function syncActions(){remove.disabled=selected.size===0;remove.setAttribute('aria-label','選択した履歴を削除（'+selected.size+'件）');}
  function decorate(){
@@ -26,7 +26,7 @@
     label=document.createElement('label');label.className='history-check';
     const input=document.createElement('input');input.type='checkbox';input.dataset.ref=ref;input.setAttribute('aria-label',primary.textContent+'を削除対象に選択');
     input.onchange=()=>{if(input.checked)selected.add(ref);else selected.delete(ref);row.dataset.checked=String(input.checked);syncActions();};
-    label.append(input);row.prepend(label);
+    label.append(input);row.append(label);
    }
    label.querySelector('input').checked=selected.has(ref);
   }

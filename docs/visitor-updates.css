@@ -373,15 +373,19 @@ body.visitor-experience #settings .filters{row-gap:4px!important;margin-top:0!im
 
 /* History editing keeps selection separate from facility navigation. */
 body.visitor-experience .recent-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
-body.visitor-experience #editPlaceHistory{flex:none;min-height:32px;padding:0 8px;font:inherit;font-weight:500;color:#176f68;background:#fff;border:1px solid #c8d8df;border-radius:9px}
-body.visitor-experience #historyEditActions{display:flex;gap:6px;margin:0 0 6px}
+body.visitor-experience #editPlaceHistory{flex:none;box-sizing:border-box;height:32px;min-height:32px;padding:0 8px;font:inherit;font-weight:500;color:#31515d;background:#fff;border:1px solid #c8d8df;border-radius:9px}
+body.visitor-experience #historyEditActions{display:flex;align-items:center;gap:6px;flex:none;margin:0 0 0 auto}
 body.visitor-experience #historyEditActions[hidden],body.visitor-experience #editPlaceHistory[hidden]{display:none!important}
-body.visitor-experience #deleteSelectedHistory{min-height:44px;padding:6px 10px;font:inherit;border:1px solid #b3262e;border-radius:9px;color:#b3262e;background:#fff}
+body.visitor-experience #deleteSelectedHistory{box-sizing:border-box;height:32px;min-height:32px;padding:0 8px;font:inherit;font-weight:500;border:1px solid #b3262e;border-radius:9px;color:#b3262e;background:#fff}
 body.visitor-experience #deleteSelectedHistory:disabled{opacity:.45;cursor:default}
-body.visitor-experience #recentPlaces[data-editing=true] .history-place-row{grid-template-columns:44px minmax(0,1fr)}
+body.visitor-experience #recentPlaces[data-editing=true] .history-place-row{grid-template-columns:minmax(0,1fr) 44px}
 body.visitor-experience #recentPlaces[data-editing=true] .history-star{display:none!important}
 body.visitor-experience #recentPlaces .history-place-row>button[data-ref]{width:auto!important;max-width:none!important;min-width:0;text-align:left;white-space:normal;overflow-wrap:anywhere}
 .history-check{display:grid;place-items:center;min-height:44px;cursor:pointer}
-.history-check input{width:20px;height:20px;margin:0;accent-color:#176f68}
+.history-check input{appearance:none;-webkit-appearance:none;box-sizing:border-box;display:grid;place-content:center;width:20px;height:20px;margin:0;border:1px solid #83969d;border-radius:0!important;background:#fff;cursor:pointer}
+.history-check input::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg);opacity:0}
+.history-check input:checked{background:#176f68;border-color:#176f68}
+.history-check input:checked::after{opacity:1}
+.history-check input:focus-visible{outline:2px solid #31515d;outline-offset:2px}
 body.visitor-experience #recentPlaces[data-editing=true] .history-place-row[data-checked=true],body.visitor-experience #recentPlaces[data-editing=true] .history-place-row[data-checked=true]>button{background:#e5f2f0!important}
 #historyDeleteStatus{color:#b3262e}
