@@ -10,9 +10,11 @@
 body.staff-map.visitor-experience #routeOptionsDock { flex-wrap: wrap !important; }
 body.staff-map.visitor-experience #routeOptionsDock .staff-options { flex: 0 0 100%; min-width: 0; box-sizing: border-box; }
 body.staff-map.visitor-experience .route-planning-header .route-travel-tabs {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(280px, calc(100vw - 62px));
+  grid-template-columns: repeat(3, auto);
+  width: auto;
+  max-width: calc(100vw - 62px);
 }
+body.staff-map.visitor-experience .route-planning-header .route-travel-tabs button { min-width: max-content; }
 
 .staff-map-controls {
   position: absolute;
@@ -67,4 +69,10 @@ body.staff-map.visitor-experience .route-planning-header .route-travel-tabs {
   font-weight: 700;
   line-height: 1.45;
   white-space: nowrap;
+}
+/* Three travel choices must fit beside the back button on phones: keep the 16px text, drop the pictograms. */
+@media (max-width: 420px) {
+  body.staff-map.visitor-experience .route-planning-header .route-travel-tabs { gap: 2px; }
+  body.staff-map.visitor-experience .route-planning-header .route-travel-tabs button { padding: 3px 5px !important; }
+  body.staff-map.visitor-experience .route-planning-header .route-travel-tabs button :is(svg,.official-wheelchair-icon) { display: none !important; }
 }
