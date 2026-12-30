@@ -1,0 +1,112 @@
+body.visitor-experience .maji-attribution{background:transparent!important;padding:0;box-shadow:none;border:0;border-radius:0}
+body.visitor-experience .walking-pict{color:#fff!important;fill:currentColor;background:#444!important;border-radius:3px;padding:2px;width:22px;height:22px;box-sizing:border-box}
+body.visitor-experience .official-wheelchair-icon{filter:none!important;width:20px;height:20px;background-color:#444}
+body.visitor-experience #toggleSettings{display:none!important}
+body.visitor-experience #clearPlaceSearch[hidden]{display:none!important}
+body.visitor-experience .search-back{font:32px/1 sans-serif!important;padding:0 5px!important;color:#46646d}
+body.visitor-experience .search-back:focus-visible{outline:2px solid #2580c5}
+body.visitor-experience.place-selected:not(.place-searching) .nearby-equipment-bar{display:none!important}
+body.visitor-experience .department-website-link{display:block;padding:14px;border:1px solid #d8e4e7;margin:8px 0;border-radius:8px;color:#176f68;text-decoration:none}
+body.visitor-experience #routePlanner{position:absolute;z-index:7;top:12px;left:12px;width:min(350px,calc(100% - 24px));padding:10px 43px 10px 12px;border:1px solid #dce5e8;border-radius:16px;background:white;box-shadow:0 3px 15px #183b4917}
+body.visitor-experience #routePlanner[hidden]{display:none!important}
+.route-planning-header{display:flex;gap:5px;align-items:center;color:#46646d;font-size:11px;margin-bottom:6px}.route-planning-header button{border:0;background:transparent;font-size:27px;line-height:1;color:#46646d;padding:0 5px}
+.swap-route-places{position:absolute;right:9px;top:65px;border:0;background:transparent;color:#46646d;font-size:25px;padding:6px}
+.route-options-dock{position:absolute;z-index:7;bottom:46px;left:12px;display:flex;align-items:center;gap:10px;padding:12px;background:white;border:1px solid #dce5e8;border-radius:16px;box-shadow:0 3px 15px #183b4917}
+.route-options-dock[hidden]{display:none!important}.route-options-dock .route-travel-tabs{margin:0;padding:0}.route-options-dock>.primary{min-height:42px;padding:10px 16px;white-space:nowrap}
+body.route-planning:not(.place-searching) .map-search-bar,body.route-planning .nearby-equipment-bar,body.route-planning .facility-details,body.route-planning .route-summary{display:none!important}
+body.place-searching #routePlanner,body.place-searching .route-options-dock{display:none!important}
+body.navigation-active #routePlanner,body.navigation-active .route-options-dock{display:none!important}
+.navigation-floor-strip{position:absolute;left:12px;top:12px;display:flex;gap:6px;z-index:8}.navigation-floor-strip[hidden]{display:none}.navigation-floor-strip button{background:white;border:1px solid #d6e3e7;border-radius:16px;padding:9px 12px;color:#176f68;font-size:12px;font-weight:bold;box-shadow:0 2px 10px #24455417}
+body.visitor-experience.navigation-active .floor-toolbar{display:none!important}
+body.route-planning .map-heading{top:12px!important}body.route-planning .floor-toolbar{top:67px!important}
+body.visitor-experience #settings .destination-card{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+body.visitor-experience #placeResults{max-height:none!important;min-height:0;flex:1;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(max-width:700px){
+ body.visitor-experience #routePlanner{left:8px;top:8px;width:calc(100% - 16px);padding-top:7px;padding-bottom:7px}
+ body.route-planning .map-heading{display:none!important}
+ body.visitor-experience .route-place-field{min-height:39px}
+ body.visitor-experience .route-options-dock{left:8px;right:8px;bottom:47px;flex-wrap:wrap;gap:8px;padding:10px}
+ body.visitor-experience .route-options-dock .route-travel-tabs{flex:1;gap:6px}
+ body.visitor-experience .route-options-dock .route-travel-tabs button{font-size:11px;padding:7px 9px;white-space:nowrap}
+ body.visitor-experience .route-options-dock>.primary{flex:1;min-width:100%;min-height:42px}
+ body.route-planning .floor-toolbar{top:auto!important;bottom:8px!important}
+ body.route-planning .map-3d-controls{top:175px!important}
+ body.route-planning .view-switch{bottom:190px!important}
+ body.visitor-experience .navigation-floor-strip{top:10px;left:10px;max-width:calc(100% - 130px)}
+ body.visitor-experience .navigation-floor-strip button{font-size:11px;padding:9px}
+ body.visitor-experience main:not(.settings-hidden) #settings#settings{padding:70px 8px 0!important;gap:3px}
+ body.visitor-experience #settings .aside-top{display:none!important}
+ body.visitor-experience #settings .destination-card{padding:6px 4px 0!important;gap:0}
+ body.visitor-experience #settings .filters{padding-right:0!important}
+}
+body.visitor-experience.navigation-active .view-switch{bottom:auto!important;top:12px!important}
+
+/* Selection remains visible after the pointer leaves, in both endpoint colours. */
+body.visitor-experience .place-map-target[data-selected="goal"] rect{fill:#d83a4014!important;stroke:#d83a40!important;stroke-width:2!important;vector-effect:non-scaling-stroke}
+body.visitor-experience .place-map-target[data-selected="start"] rect{fill:#2580c514!important;stroke:#2580c5!important;stroke-width:2!important;vector-effect:non-scaling-stroke}
+body.visitor-experience #routePlanner>.route-travel-tabs{display:flex;gap:8px;margin:0 0 10px;padding:0;border:0}
+body.visitor-experience #routePlanner>.route-travel-tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:24px;padding:9px 6px;font-size:12px}
+body.visitor-experience .swap-route-places{top:116px}
+body.visitor-experience .route-options-dock{left:auto;right:12px;border:0;padding:0;background:transparent;box-shadow:none;bottom:58px}
+body.visitor-experience .route-options-dock>.primary{border-radius:28px;min-width:155px;min-height:48px;box-shadow:0 3px 14px #2445542a}
+body.visitor-experience.navigation-active .navigation-panel{left:8px!important;bottom:8px!important;width:min(420px,calc(100% - 16px))!important;padding:10px 12px!important;max-height:40dvh!important;overflow:auto;border-radius:18px!important}
+body.visitor-experience.navigation-active .navigation-panel>div:first-child{margin:0!important;min-height:24px;font-size:11px}
+body.visitor-experience.navigation-active #stopNavigation{border:0;background:transparent;padding:0 5px;font-size:25px;min-height:28px;line-height:1;color:#46646d}
+#navigationNext[data-finish="true"]{background:#b3262e;border-color:#b3262e;color:#fff}
+#navigationNext[data-finish="true"]:is(:hover,:focus-visible){background:#8d1f26;border-color:#8d1f26}
+body.visitor-experience.navigation-active #navigationModeBadge{display:none!important}
+body.visitor-experience.navigation-active .navigation-panel h3{font-size:15px!important;line-height:1.35!important;margin:2px 0 6px!important}
+body.visitor-experience.navigation-active .navigation-buttons{margin-top:6px!important;gap:8px!important}
+body.visitor-experience.navigation-active .navigation-buttons button{padding:8px 12px!important;min-height:36px!important;min-width:80px!important;border-radius:22px;font-size:12px}
+.navigation-more{font-size:11px;color:#46646d}.navigation-more summary{cursor:pointer;width:max-content;padding:3px 0}
+body.visitor-experience.navigation-active .navigation-panel .navigation-more p{max-height:none!important}
+body.visitor-experience.navigation-active .zoom-tools,body.visitor-experience.navigation-active #map3DControls{display:none!important}
+body.visitor-experience.navigation-active .navigation-transfer-status{font-size:11px!important}
+@media(max-width:700px){
+ body.visitor-experience .route-options-dock{left:auto;right:12px;bottom:56px;display:block}
+ body.visitor-experience .route-options-dock>.primary{min-width:155px}
+ body.route-planning .view-switch{top:252px!important;bottom:auto!important;right:8px!important}
+ body.route-planning .map-3d-controls{top:310px!important}
+}
+
+/* Gesture-first public map: remove duplicate controls on every screen. */
+body.visitor-experience #maximizeMap,body.visitor-experience .zoom-tools,body.visitor-experience #map3DZoomIn,body.visitor-experience #map3DZoomOut,body.visitor-experience #detailStart{display:none!important}
+body.visitor-experience #detailWebsite{border:1px solid #abc3ce!important;background:#fff!important;color:#176f68;box-sizing:border-box}
+body.visitor-experience .view-switch{padding:5px!important;border-radius:50%!important;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
+body.visitor-experience #toggleMapView{width:42px;height:42px;min-width:42px;border:0;border-radius:50%;padding:0;background:#fff;color:#176f68;font-size:13px;font-weight:700}
+body.visitor-experience #toggleMapView:focus-visible{outline:2px solid #2580c5;outline-offset:2px}
+
+body.visitor-experience #wardFocus,body.visitor-experience #map3DFocusFloors{display:none!important}
+@media(max-width:700px){
+ body.visitor-experience:not(.navigation-active):not(.route-planning) .view-switch{top:174px!important;bottom:auto!important;right:8px!important}
+ body.visitor-experience:not(.navigation-active):not(.route-planning) .map-3d-controls{top:236px!important}
+}
+
+/* Larger photo inside the same compact card; reserve the close button separately. */
+body.visitor-experience .facility-heading>small{font-size:10px;color:#6b828c}
+body.visitor-experience #destinationPhotoPreview button span{display:none!important}
+body.visitor-experience .facility-detail-body:has(>.destination-photo-preview:not([hidden])){display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-rows:72px auto;gap:6px 10px;padding:10px 12px 8px}
+body.visitor-experience .facility-detail-body:has(>.destination-photo-preview:not([hidden])) .destination-photo-preview{float:none;position:static;width:128px!important;height:72px;padding:0;margin:0!important;border-radius:8px;grid-column:1;grid-row:1}
+body.visitor-experience .facility-detail-body:has(>.destination-photo-preview:not([hidden])) .destination-photo-preview img{height:72px!important;width:100%;object-fit:cover}
+body.visitor-experience .facility-detail-body:has(>.destination-photo-preview:not([hidden])) .facility-heading{grid-column:2;grid-row:1;align-self:center;padding-right:24px;min-width:0}
+body.visitor-experience .facility-detail-body:has(>.destination-photo-preview:not([hidden])) h2{font-size:14px;line-height:1.3;margin:3px 0 0;min-height:0}
+body.visitor-experience .facility-detail-body:has(>.destination-photo-preview:not([hidden])) .facility-detail-actions{grid-column:1/-1;grid-row:2;gap:6px}
+body.visitor-experience .facility-detail-body:has(>.destination-photo-preview:not([hidden])) .facility-detail-actions>*{min-height:36px;padding:8px 6px;font-size:11px}
+body.visitor-experience .maji-attribution{bottom:calc(1px + env(safe-area-inset-bottom,0px))}
+@media(max-width:700px){
+ body.visitor-experience .floor-toolbar{bottom:calc(22px + env(safe-area-inset-bottom,0px))!important;padding:3px!important}
+ body.visitor-experience .floor-toolbar .floors button{padding:5px 6px;line-height:16px}
+ body.visitor-experience .facility-details{bottom:calc(62px + env(safe-area-inset-bottom,0px))!important}
+ body.visitor-experience .route-options-dock{bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
+ body.visitor-experience .campus-map-button{bottom:calc(0px + env(safe-area-inset-bottom,0px));padding:0 6px;line-height:18px;font-size:9px}
+}
+
+.entrance-route-notice{margin:0 0 5px;padding:7px 10px;border-radius:8px;background:#fff7e8;color:#864900;font-size:.875rem;line-height:1.4}
+.entrance-route-notice:not([hidden]){display:flex;align-items:center;gap:6px;padding-block:0;padding-right:0}
+.entrance-route-notice button{flex:none;margin-left:auto;min-width:44px;min-height:44px;padding:0;border:0;background:none;color:inherit;font-size:1.375rem;box-shadow:none}
+.entrance-route-notice[data-blocked=true]{background:#fff2f3;color:#a12d34}
+#routeEntranceNotice{position:absolute;left:8px;right:8px;bottom:100%;background:#fff7e8;box-shadow:0 1px 5px #183b4928}
+#routeEntranceNotice[data-blocked=true]{background:#fff2f3}
+
+/* Visitor instructions are shown in the navigation dock, never below the map. */
+body.visitor-experience #routeSteps{display:none!important}

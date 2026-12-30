@@ -1,0 +1,155 @@
+body.visitor-experience{overflow:hidden}
+body.visitor-experience .map-search-bar{left:auto!important;right:8px!important;top:8px!important;width:min(350px,calc(100% - 16px))!important}
+body.visitor-experience .map-navigation-rail{position:absolute;top:72px;right:8px;z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;width:46px}
+body.visitor-experience .map-navigation-rail .view-switch{position:static!important;inset:auto!important;width:44px;height:44px;padding:2px!important;flex:none}
+body.visitor-experience .map-navigation-rail #toggleMapView{width:38px;height:38px;min-width:38px}
+body.visitor-experience .map-navigation-rail .floor-toolbar{position:static!important;inset:auto!important;display:flex!important;flex-direction:column!important;gap:3px!important;width:44px!important;max-width:none!important;padding:4px!important;margin:0;overflow:hidden;border-radius:16px}
+body.visitor-experience .map-navigation-rail #allFloors{display:flex!important;flex-direction:column-reverse!important;flex-wrap:nowrap!important;gap:2px!important;max-height:calc(100dvh - 300px);overflow:auto;width:100%;flex:none}
+body.visitor-experience .map-navigation-rail #allFloors button{flex:none;min-width:30px;min-height:24px;padding:3px 2px;line-height:16px;font-size:11px}
+body.visitor-experience .map-navigation-rail #allFloors button:disabled{opacity:.25;cursor:default}
+body.visitor-experience #allSearchFloors{width:100%;font-size:10px;padding:4px 0}
+body.visitor-experience #allSearchFloors[hidden]{display:none!important}
+body.visitor-experience #allSearchFloors[aria-pressed=true]{color:#fff;background:#176f68}
+body.visitor-experience .map-heading{display:none!important}
+body.visitor-experience .result-floor-filter{display:none!important}
+body.visitor-experience .facility-details{bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
+body.visitor-experience .route-options-dock{bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
+body.visitor-experience .campus-map-button{bottom:calc(0px + env(safe-area-inset-bottom,0px));padding:0 6px;line-height:18px;font-size:9px}
+body.visitor-experience .map-3d-controls{right:61px!important;top:74px!important;width:100px!important}
+body.visitor-experience.route-planning .map-navigation-rail{top:242px}
+body.visitor-experience.route-planning .map-navigation-rail #allFloors{max-height:calc(100dvh - 420px)}
+body.visitor-experience.route-planning .map-3d-controls{top:244px!important}
+body.visitor-experience.navigation-active .map-navigation-rail{top:12px}
+body.visitor-experience.navigation-active .map-navigation-rail .floor-toolbar{display:none!important}
+body.visitor-experience .candidate-equipment{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 8px;flex:none}
+body.visitor-experience .candidate-equipment .equipment-chip{border-radius:18px;padding:5px 7px;font-size:10px;gap:4px;min-height:30px}
+body.visitor-experience .candidate-equipment .facility-pict{width:18px;height:18px}
+body.visitor-experience .nearby-equipment-bar{display:none!important}
+body.visitor-experience.place-searching .map-navigation-rail{position:fixed;z-index:40;top:72px!important;right:8px}
+body.visitor-experience.place-searching .map-navigation-rail .view-switch{display:none!important}
+body.visitor-experience.place-searching .map-navigation-rail #allFloors{max-height:calc(100dvh - 145px)}
+body.visitor-experience main:not(.settings-hidden) #settings#settings{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:none!important;overflow:hidden!important;box-sizing:border-box;padding:70px 62px 8px 8px!important;display:flex;flex-direction:column;border:0;border-radius:0}
+body.visitor-experience main:not(.settings-hidden) #settings .aside-top{display:none!important}
+body.visitor-experience #settings .destination-card{height:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:4px!important}
+body.visitor-experience #settings .filters{padding:0!important;flex:none;margin:4px 0;gap:4px}
+body.visitor-experience #settings #placeResults{flex:1;min-height:0;max-height:none!important;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:12px}
+body.visitor-experience #resultCount{font-size:11px;flex:none;margin:4px 0}
+body.visitor-experience.place-searching .map-search-bar{position:fixed;z-index:45!important}
+body.visitor-experience #detailWebsite[hidden]{display:none!important}
+body.visitor-experience #facilityHours{grid-column:1/-1;grid-row:3;display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;font-size:10px;line-height:1.4;border-top:1px solid #e6edef;padding-top:6px}
+body.visitor-experience #facilityHours[hidden]{display:none!important}
+body.visitor-experience #facilityHours small{width:100%;font-size:9px;color:#6b828c}
+#facilityHours .facility-hours-today,#facilityHours .facility-hours-regular>span{color:#466574}
+#facilityHours .business-state[data-state=open],.place-row .entrance-status[data-state=open]{color:#137347}
+#facilityHours :is(.business-state,.facility-hours-today)[data-state=closed],.place-row .entrance-status[data-state=closed]{color:#c3353b}
+#facilityHours .business-state:is([data-state=soon-open],[data-state=soon-close]),.place-row .entrance-status[data-state=soon-close]{color:#a85b00}
+#facilityHours .business-state[data-state=unknown],.place-row .entrance-status[data-state=unknown]{color:#657c87}
+@media(min-width:701px){
+ body.visitor-experience main:not(.settings-hidden) #settings#settings{left:auto!important;width:430px!important;padding:70px 62px 8px 12px!important;box-shadow:-4px 0 20px #183b4912}
+}
+body.visitor-experience.navigation-active .navigation-panel{bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
+@media(max-height:650px){
+ body.visitor-experience:not(.route-planning):not(.navigation-active) .map-navigation-rail #allFloors{gap:1px!important;max-height:none}
+ body.visitor-experience:not(.route-planning):not(.navigation-active) .map-navigation-rail #allFloors button{min-height:20px;padding:1px 2px;line-height:16px}
+}
+@media(max-height:650px){
+ body.visitor-experience:not(.navigation-active) .map-navigation-rail #allFloors{gap:1px!important;max-height:none!important}
+ body.visitor-experience:not(.navigation-active) .map-navigation-rail #allFloors button{min-height:20px;padding:1px 2px;line-height:16px}
+ body.visitor-experience.route-planning .route-options-dock{left:8px!important;right:auto!important}
+}
+@media(max-height:450px) and (max-width:700px){body.visitor-experience .facility-details{right:66px!important;width:auto!important}}
+
+.nearest-place-badge{display:inline-block;background:#08766b;color:#fff;font-size:13px;font-weight:800;padding:3px 10px;border-radius:20px;align-self:flex-start;margin-bottom:4px}.place-row.nearest-place{border:2px solid #08766b!important;background:#effaf6!important}.place-row-copy{display:flex;flex-direction:column;align-items:flex-start}.result-floor-heading{scroll-margin-top:0}
+body.visitor-experience .result-floor-heading{position:static!important}
+
+/* One floor index fits the available viewport without its own scrollbar. */
+body.visitor-experience .map-navigation-rail #allFloors{display:flex!important;flex-direction:column-reverse!important;height:var(--floor-rail-height,300px)!important;max-height:none!important;min-height:0;overflow:hidden!important;gap:0!important;touch-action:none;user-select:none}
+body.visitor-experience .map-navigation-rail #allFloors button{flex:1 1 0!important;min-height:0!important;height:auto!important;line-height:1!important;padding:0 1px!important;font-size:11px;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none}
+body.visitor-experience #allSearchFloors{display:none!important}
+body.visitor-experience #chooseCurrentMapPoint{display:none!important}
+body.visitor-experience #routePlanner{padding:7px 40px 8px 9px!important}
+body.visitor-experience .route-planning-header{margin-bottom:4px;gap:4px;white-space:nowrap}
+body.visitor-experience .route-planning-header .route-travel-tabs{display:flex;gap:3px;margin:0 0 0 auto!important;padding:0!important;border:0}
+body.visitor-experience .route-planning-header .route-travel-tabs button{display:flex;align-items:center;justify-content:center;gap:3px;border:0;border-radius:20px;font-size:10px!important;line-height:1.2;padding:5px 6px!important;white-space:nowrap}
+body.visitor-experience .route-planning-header .walking-pict,body.visitor-experience .route-planning-header .official-wheelchair-icon{width:16px!important;height:16px!important}
+body.visitor-experience .route-place-field{min-height:38px!important;padding:6px 8px!important;margin-bottom:5px!important}
+body.visitor-experience .route-place-field small{font-size:9px!important}
+body.visitor-experience .route-place-field strong{font-size:12px!important}
+body.visitor-experience .swap-route-places{top:66px!important;right:5px}
+body.visitor-experience.route-planning .map-navigation-rail{top:166px!important}
+body.visitor-experience.route-planning .map-3d-controls{top:168px!important}
+body.visitor-experience .search-choices{flex:none;margin:0 0 5px}
+.search-choice-buttons{display:flex;gap:4px}
+.search-choice-buttons button{flex:1;padding:7px 3px;border:1px solid #d6e3e7;border-radius:18px;font-size:11px;color:#176f68;background:#fff;white-space:nowrap}
+.recent-heading{font-size:10px;font-weight:bold;color:#536d79;margin:7px 0 3px}
+.recent-places{display:flex;gap:4px;overflow:auto;max-width:100%;scrollbar-width:none;touch-action:pan-x}
+.recent-places button{flex:none;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;border-radius:12px;background:#edf4f6;color:#46646d;font-size:10px;padding:5px 8px}
+#recentEmpty{font-size:10px;color:#81949e}
+body.visitor-experience #settings .filters{gap:3px!important;margin:2px 0!important}
+body.visitor-experience #settings .filters button{font-size:9px!important;padding:4px!important}
+body.visitor-experience .candidate-equipment{gap:3px;margin:3px 0 4px}
+body.visitor-experience .candidate-equipment .equipment-chip{min-height:25px;font-size:9px;padding:3px 5px;gap:3px}
+body.visitor-experience .candidate-equipment .facility-pict{width:15px;height:15px}
+body.visitor-experience #resultCount{margin:2px 0!important;font-size:10px}
+body.visitor-experience.place-searching .map-navigation-rail{top:72px!important}
+body.visitor-experience .map-search-bar input{font-size:16px!important;scroll-margin:0}
+body.visitor-experience.place-searching #settings{overflow-anchor:none}
+
+/* Search opens on choices/history; browsing and text results are separate views. */
+body.visitor-experience.place-searching[data-search-view=home] #settings .filters,body.visitor-experience.place-searching[data-search-view=home] #resultCount,body.visitor-experience.place-searching[data-search-view=home] .candidate-equipment,body.visitor-experience.place-searching[data-search-view=home] #placeResults,body.visitor-experience.place-searching[data-search-view=home] .map-navigation-rail{display:none!important}
+body.visitor-experience.place-searching[data-search-view=results] #searchChoices,body.visitor-experience.place-searching[data-search-view=browse] #searchChoices{display:none!important}
+body.visitor-experience.place-searching[data-search-view=home] #settings#settings{padding-right:8px!important}
+body.visitor-experience.place-searching[data-search-view=home] .search-choices{overflow-y:auto;min-height:0;flex:1}
+body.visitor-experience .recent-places{display:flex;flex-direction:column;gap:0;overflow:auto;touch-action:pan-y}
+body.visitor-experience .recent-places button{flex:none;max-width:none;width:100%;min-height:46px;text-align:left;padding:12px 8px;border-radius:0;border-bottom:1px solid #e4edef;background:white;font-size:13px;white-space:normal}
+body.visitor-experience .recent-heading{font-size:12px;margin:15px 0 5px}
+body.visitor-experience #routePlanner{padding:5px 37px 5px 7px!important}
+body.visitor-experience .route-planning-header{margin-bottom:3px}
+body.visitor-experience .route-planning-header .route-travel-tabs{display:grid!important;grid-template-columns:1fr 1fr;width:min(218px,calc(100vw - 125px));gap:4px}
+body.visitor-experience .route-planning-header .route-travel-tabs button{width:100%;min-width:0;box-sizing:border-box;min-height:28px;font-size:10px!important;padding:4px 5px!important;overflow:visible}
+body.visitor-experience .route-planning-header .official-wheelchair-icon{width:20px!important;height:20px!important;flex:0 0 20px;background:none!important;overflow:visible}
+body.visitor-experience .route-planning-header .official-wheelchair-icon .facility-pict{display:block;width:20px;height:20px;overflow:hidden}
+body.visitor-experience .route-place-fields{display:flex;flex-direction:column;gap:0!important;margin:0!important}
+body.visitor-experience .route-place-field{min-height:33px!important;padding:5px 7px!important;margin:0!important;border-radius:0!important}
+body.visitor-experience .route-place-field:first-child{border-radius:9px 9px 0 0!important}
+body.visitor-experience .route-place-field:last-child{border-top:0;border-radius:0 0 9px 9px!important}
+body.visitor-experience .route-place-field small{display:none!important}
+body.visitor-experience .swap-route-places{top:55px!important;width:26px;height:28px;padding:3px!important;right:5px}
+body.visitor-experience .swap-route-places svg{display:block;width:21px;height:24px}
+body.visitor-experience.route-planning .map-navigation-rail{top:130px!important}
+body.visitor-experience.route-planning .map-3d-controls{top:132px!important}
+body.visitor-experience .route-options-dock{display:flex!important;align-items:stretch;gap:7px;left:8px!important;right:8px!important}
+body.visitor-experience .route-options-dock[hidden]{display:none!important}
+body.visitor-experience .route-options-dock #chooseCurrentMapPoint{display:flex!important;align-items:center;justify-content:center;flex:1;min-width:0;white-space:normal;margin:0;background:white;border:1px solid #cbdde2;border-radius:24px;padding:8px 10px;color:#176f68;font-size:11px;text-align:center;line-height:1.4}
+body.visitor-experience .route-options-dock>.primary{flex:0 0 112px;min-width:112px!important;width:112px;min-height:44px;max-width:112px;font-size:12px}
+@media(min-width:701px){body.visitor-experience .route-options-dock{left:auto!important;width:390px}}
+@media(max-width:359px){body.visitor-experience .route-planning-header .route-travel-tabs button{font-size:9px!important;padding:4px 3px!important;gap:2px!important}}
+
+/* Keep floor labels at a constant readable size, including while the keyboard opens. */
+body.visitor-experience .map-navigation-rail #allFloors{height:300px!important;min-height:300px!important;max-height:300px!important}
+body.visitor-experience .map-navigation-rail #allFloors button{font-size:11px!important;min-height:30px!important;height:30px!important;flex:0 0 30px!important}
+body.visitor-experience.place-searching[data-search-view=results] #settings .filters,body.visitor-experience.place-searching[data-search-view=results] .candidate-equipment{display:none!important}
+body.visitor-experience.place-searching.search-input-active[data-search-view=results] .map-navigation-rail{display:none!important}
+body.visitor-experience.place-searching.search-input-active[data-search-view=results] #settings#settings{padding-right:8px!important}
+body.visitor-experience .search-choice-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.visitor-experience .search-choice-buttons button{font-size:14px;min-height:48px;padding:10px 8px;border-radius:14px;white-space:normal}
+body.visitor-experience #searchCandidateList{grid-column:1/-1;min-height:52px;font-size:15px;font-weight:700;background:#e9f6f3;border-color:#8bc1b8}
+body.visitor-experience .popular-places{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
+body.visitor-experience .popular-places button{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:64px;padding:10px 12px;text-align:left;border:1px solid #d6e3e7;border-radius:13px;background:white;color:#244c5a}
+body.visitor-experience .popular-places strong{font-size:14px;line-height:1.35}
+body.visitor-experience .popular-places small{font-size:11px;color:#6b828c}
+@media(max-height:500px) and (min-width:701px){
+ body.visitor-experience:not(.navigation-active) .map-navigation-rail{top:64px!important}
+ body.visitor-experience:not(.navigation-active) .map-navigation-rail .view-switch{position:absolute!important;right:52px;top:0}
+ body.visitor-experience:not(.navigation-active) .map-navigation-rail .floor-toolbar{margin:0!important}
+}
+body.visitor-experience .map-navigation-rail #allFloors#allFloors{gap:0!important}
+
+/* Three equal entry choices, followed immediately by history. */
+body.visitor-experience .search-choice-buttons{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}
+body.visitor-experience .search-choice-buttons button,body.visitor-experience #searchCandidateList{grid-column:auto!important;min-height:48px!important;font-size:12px!important;padding:8px 3px!important;font-weight:500}
+body.visitor-experience .search-choice-buttons #searchCandidateList{font-weight:700}
+body.visitor-experience #settings .filters{display:flex;flex-wrap:wrap;gap:5px!important;padding:4px 0!important;margin:2px 0 6px!important}
+body.visitor-experience #settings .filters button{font-size:11px!important;min-height:34px;padding:7px 9px!important;border-radius:18px}
+body.visitor-experience.place-searching[data-search-view=results] #settings .filters,body.visitor-experience.place-searching[data-search-view=home] #settings .filters{display:none!important}
+body.visitor-experience .route-options-dock #chooseCurrentMapPoint[hidden]{display:none!important}
